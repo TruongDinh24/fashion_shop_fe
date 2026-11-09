@@ -11,22 +11,22 @@ import {
 } from '@/components/ui/alert-dialog'
 
 interface RemoveVariantDialogProps {
-  /** SKU of the saved variant about to be removed; null keeps the dialog closed. */
-  sku: string | null
+  /** Name ("Đen / 42") of the saved variant about to be removed; null keeps the dialog closed. */
+  label: string | null
   onConfirm: () => void
   onCancel: () => void
 }
 
-export function RemoveVariantDialog({ sku, onConfirm, onCancel }: RemoveVariantDialogProps) {
+export function RemoveVariantDialog({ label, onConfirm, onCancel }: RemoveVariantDialogProps) {
   const { t } = useTranslation()
 
   return (
-    <AlertDialog open={sku !== null} onOpenChange={(open) => (open ? undefined : onCancel())}>
+    <AlertDialog open={label !== null} onOpenChange={(open) => (open ? undefined : onCancel())}>
       <AlertDialogContent data-testid="product-form-remove-variant-dialog">
         <AlertDialogHeader>
           <AlertDialogTitle>{t('admin.products.form.variants.removeConfirmTitle')}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t('admin.products.form.variants.removeConfirmBody', { sku: sku ?? '' })}
+            {t('admin.products.form.variants.removeConfirmBody', { variant: label ?? '' })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

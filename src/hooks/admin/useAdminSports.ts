@@ -18,7 +18,7 @@ export interface UpdateSportVariables {
 export function useAdminSports(): UseQueryResult<AdminSport[], Error> {
   return useQuery<AdminSport[], Error>({
     queryKey: ADMIN_QUERY_KEYS.sports.list(),
-    queryFn: ({ signal }) => fetchAdminSports(signal),
+    queryFn: () => fetchAdminSports(),
   })
 }
 

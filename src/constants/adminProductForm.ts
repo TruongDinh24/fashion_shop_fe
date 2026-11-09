@@ -17,6 +17,9 @@ export const PRODUCT_IMAGE_ALT_MAX_LENGTH = 255
 export const PRODUCT_NAME_MAX_LENGTH = 200
 export const PRODUCT_DESCRIPTION_MAX_LENGTH = 5000
 export const PRODUCT_SKU_MAX_LENGTH = 64
+/** New variants get an internal SKU the admin never types: `V-` + random hex, e.g. `V-1A2B3C4D`. */
+export const GENERATED_SKU_PREFIX = 'V-'
+export const GENERATED_SKU_RANDOM_LENGTH = 8
 export const PRODUCT_SIZE_MAX_LENGTH = 20
 export const PRODUCT_SLUG_MAX_LENGTH = 120
 export const PRODUCT_MAX_VARIANTS = 200

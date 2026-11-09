@@ -18,7 +18,7 @@ export interface UpdateBrandVariables {
 export function useAdminBrands(): UseQueryResult<AdminBrand[], Error> {
   return useQuery<AdminBrand[], Error>({
     queryKey: ADMIN_QUERY_KEYS.brands.list(),
-    queryFn: ({ signal }) => fetchAdminBrands(signal),
+    queryFn: () => fetchAdminBrands(),
   })
 }
 

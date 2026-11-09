@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useProductFormMessage } from '@/hooks/admin/useProductFormMessage'
+import type { VariantOption } from '@/lib/adminVariantLabel'
 import type { ProductFormValues } from '@/schemas/admin/productForm'
 import { cn } from '@/lib/utils'
 import { GalleryThumb } from './GalleryThumb'
@@ -16,8 +17,8 @@ interface ImageGalleryItemProps {
   index: number
   total: number
   url: string
-  /** SKUs currently in the variant list, offered as link targets. */
-  variantSkus: readonly string[]
+  /** Variants currently in the list, offered as link targets (shown by name, linked by SKU). */
+  variantOptions: readonly VariantOption[]
   isDragging: boolean
   onMove: (from: number, to: number) => void
   onRemove: (index: number) => void
@@ -30,7 +31,7 @@ export function ImageGalleryItem({
   index,
   total,
   url,
-  variantSkus,
+  variantOptions,
   isDragging,
   onMove,
   onRemove,
@@ -52,11 +53,11 @@ export function ImageGalleryItem({
   const variantError = message(rowErrors?.variantSku?.message)
   const id = `product-form-image-${index}`
   const selectedSku = useWatch({ control, name: `images.${index}.variantSku` })
-  // A stale SKU stays visible so the admin sees what is wrong instead of a silent blank.
-  const skuOptions =
-    selectedSku !== '' && !variantSkus.includes(selectedSku)
-      ? [...variantSkus, selectedSku]
-      : variantSkus
+  // A stale link stays visible so the admin sees what is wrong instead of a silent blank.
+  const options =
+    selectedSku !== '' && !variantOptions.some((option) => option.sku === selectedSku)
+      ? [...variantOptions, { sku: selectedSku, label: selectedSku }]
+      : variantOptions
 
   function handleDragStart(event: DragEvent<HTMLButtonElement>) {
     event.dataTransfer.effectAllowed = 'move'
@@ -107,9 +108,9 @@ export function ImageGalleryItem({
             {...register(`images.${index}.variantSku`)}
           >
             <option value="">{t('admin.products.upload.noVariant')}</option>
-            {skuOptions.map((sku) => (
-              <option key={sku} value={sku}>
-                {sku}
+            {options.map((option) => (
+              <option key={option.sku} value={option.sku}>
+                {option.label}
               </option>
             ))}
           </NativeSelect>

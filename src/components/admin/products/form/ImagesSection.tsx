@@ -4,7 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { UPLOAD_REJECTION_KEYS } from '@/constants/adminProductForm'
 import { PRODUCT_MAX_IMAGES } from '@/constants/upload'
+import { useAdminCatalogOptions } from '@/hooks/admin/useAdminCatalogOptions'
 import type { UseImageUploadsResult } from '@/hooks/admin/useImageUploads'
+import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
+import { toVariantOptions } from '@/lib/adminVariantLabel'
 import type { ProductFormValues } from '@/schemas/admin/productForm'
 import { FormSection } from './FormSection'
 import { ImageDropzone } from './ImageDropzone'
@@ -24,8 +27,10 @@ export function ImagesSection({ control, gallery, uploads, galleryError }: Image
   const { fields, move, remove } = gallery
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null)
 
+  const language = useCurrentLanguage()
+  const { data: options } = useAdminCatalogOptions()
   const variants = useWatch({ control, name: 'variants' })
-  const variantSkus = variants.map((variant) => variant.sku.trim()).filter((sku) => sku !== '')
+  const variantOptions = toVariantOptions(variants, options?.colors ?? [], language)
 
   const totalCount = fields.length + uploads.items.length
   const isFull = totalCount >= PRODUCT_MAX_IMAGES
@@ -91,7 +96,7 @@ export function ImagesSection({ control, gallery, uploads, galleryError }: Image
                 index={index}
                 total={fields.length}
                 url={field.url}
-                variantSkus={variantSkus}
+                variantOptions={variantOptions}
                 isDragging={draggingIndex === index}
                 onMove={move}
                 onRemove={remove}

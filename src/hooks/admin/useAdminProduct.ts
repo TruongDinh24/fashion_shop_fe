@@ -7,7 +7,7 @@ import type { AdminProductDetail } from '@/schemas/admin/product'
 export function useAdminProduct(id: string | undefined): UseQueryResult<AdminProductDetail, Error> {
   return useQuery<AdminProductDetail, Error>({
     queryKey: ADMIN_QUERY_KEYS.products.detail(id ?? ''),
-    queryFn: ({ signal }) => fetchAdminProduct(id ?? '', signal),
+    queryFn: () => fetchAdminProduct(id ?? ''),
     enabled: id !== undefined && id !== '',
     // The form diffs against this copy and replaces whole collections: never start from a cached one.
     refetchOnMount: 'always',

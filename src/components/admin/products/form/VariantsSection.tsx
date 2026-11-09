@@ -4,7 +4,9 @@ import { useFieldArray, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { SIZE_DATALIST_ID } from '@/constants/adminProductForm'
+import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { emptyVariant } from '@/lib/adminProductForm'
+import { variantLabel } from '@/lib/adminVariantLabel'
 import type { AdminCatalogOptions } from '@/schemas/admin/options'
 import type { ProductFormValues } from '@/schemas/admin/productForm'
 import { FormSection } from './FormSection'
@@ -17,6 +19,7 @@ interface VariantsSectionProps {
 
 export function VariantsSection({ options }: VariantsSectionProps) {
   const { t } = useTranslation()
+  const language = useCurrentLanguage()
   const { control, getValues, setValue } = useFormContext<ProductFormValues>()
   const { fields, append, remove } = useFieldArray({ control, name: 'variants' })
   const [pendingRemoval, setPendingRemoval] = useState<number | null>(null)
@@ -41,8 +44,10 @@ export function VariantsSection({ options }: VariantsSectionProps) {
     removeAt(index)
   }
 
-  const pendingSku =
-    pendingRemoval === null ? null : getValues(`variants.${pendingRemoval}.sku`)
+  const pendingLabel =
+    pendingRemoval === null
+      ? null
+      : variantLabel(getValues(`variants.${pendingRemoval}`), options.colors, language)
 
   return (
     <FormSection
@@ -82,7 +87,7 @@ export function VariantsSection({ options }: VariantsSectionProps) {
       )}
 
       <RemoveVariantDialog
-        sku={pendingSku}
+        label={pendingLabel}
         onCancel={() => setPendingRemoval(null)}
         onConfirm={() => {
           if (pendingRemoval !== null) {

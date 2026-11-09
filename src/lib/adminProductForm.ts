@@ -1,4 +1,8 @@
-import { PRODUCT_FORM_DEFAULTS } from '@/constants/adminProductForm'
+import {
+  GENERATED_SKU_PREFIX,
+  GENERATED_SKU_RANDOM_LENGTH,
+  PRODUCT_FORM_DEFAULTS,
+} from '@/constants/adminProductForm'
 import type { AdminProductDetail } from '@/schemas/admin/product'
 import type {
   ProductFormImage,
@@ -32,9 +36,15 @@ export function emptyProductFormValues(): ProductFormValues {
   }
 }
 
+/** Unique per variant and stable while the form is open, so images can link to it before saving. */
+function generateSku(): string {
+  const random = crypto.randomUUID().replaceAll('-', '').slice(0, GENERATED_SKU_RANDOM_LENGTH)
+  return `${GENERATED_SKU_PREFIX}${random.toUpperCase()}`
+}
+
 export function emptyVariant(): ProductFormVariant {
   return {
-    sku: '',
+    sku: generateSku(),
     size: '',
     color: '',
     price: '',

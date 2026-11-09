@@ -10,7 +10,9 @@ export function useAdminProducts(
 ): UseQueryResult<AdminProductList, Error> {
   return useQuery<AdminProductList, Error>({
     queryKey: ADMIN_QUERY_KEYS.products.list(params),
-    queryFn: ({ signal }) => fetchAdminProducts(params, signal),
+    // No AbortSignal on purpose: StrictMode's dev-only unmount/remount would cancel the first
+    // request and fire a duplicate. The in-flight request is reused instead.
+    queryFn: () => fetchAdminProducts(params),
     placeholderData: keepPreviousData,
   })
 }

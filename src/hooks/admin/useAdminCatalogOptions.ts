@@ -6,6 +6,7 @@ import type { AdminCatalogOptions } from '@/schemas/admin/options'
 export function useAdminCatalogOptions(): UseQueryResult<AdminCatalogOptions, Error> {
   return useQuery<AdminCatalogOptions, Error>({
     queryKey: ADMIN_QUERY_KEYS.options.all,
-    queryFn: ({ signal }) => fetchAdminCatalogOptions(signal),
+    // No AbortSignal: see useAdminProducts (StrictMode would double-fire the request).
+    queryFn: () => fetchAdminCatalogOptions(),
   })
 }

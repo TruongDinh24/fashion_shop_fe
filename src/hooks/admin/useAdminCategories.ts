@@ -19,7 +19,7 @@ export interface UpdateCategoryVariables {
 export function useAdminCategories(): UseQueryResult<AdminCategory[], Error> {
   return useQuery<AdminCategory[], Error>({
     queryKey: ADMIN_QUERY_KEYS.categories.list(),
-    queryFn: ({ signal }) => fetchAdminCategories(signal),
+    queryFn: () => fetchAdminCategories(),
   })
 }
 

@@ -45,6 +45,8 @@ export function ProductDetailView({
     () => getSizeOptions(product.variants, colorCode, sizeOrder),
     [product.variants, colorCode, sizeOrder],
   )
+  // Sold out = has variants but none can be bought (no stock anywhere).
+  const isSoldOut = product.variants.length > 0 && !product.variants.some((variant) => variant.inStock)
   const selectedVariant = findVariant(product.variants, colorCode, size)
   const focusVariantIds = useMemo(
     () =>
@@ -78,6 +80,15 @@ export function ProductDetailView({
           ) : (
             <PriceDisplay min={product.priceMin} max={product.priceMax} className="text-2xl" />
           )}
+          {isSoldOut ? (
+            <p
+              role="status"
+              data-testid="product-sold-out"
+              className="w-fit rounded-md bg-destructive/10 px-3 py-1.5 text-sm font-semibold uppercase tracking-wide text-destructive"
+            >
+              {t('catalog.detail.soldOut')}
+            </p>
+          ) : null}
         </header>
 
         {colors.length > 0 ? (
@@ -151,12 +162,6 @@ export function ProductDetailView({
               ))}
             </ul>
           </section>
-        ) : null}
-
-        {selectedVariant ? (
-          <p className="text-xs text-muted-foreground">
-            {t('catalog.detail.sku')}: {selectedVariant.sku}
-          </p>
         ) : null}
       </div>
     </article>

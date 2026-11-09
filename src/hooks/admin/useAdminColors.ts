@@ -19,7 +19,7 @@ export interface UpdateColorVariables {
 export function useAdminColors(): UseQueryResult<AdminColor[], Error> {
   return useQuery<AdminColor[], Error>({
     queryKey: ADMIN_QUERY_KEYS.colors.list(),
-    queryFn: ({ signal }) => fetchAdminColors(signal),
+    queryFn: () => fetchAdminColors(),
   })
 }
 
