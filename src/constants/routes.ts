@@ -4,10 +4,39 @@ export const ROUTES = {
   REGISTER: '/register',
   PRODUCTS: '/products',
   PRODUCT_DETAIL: '/products/:slug',
+  FORBIDDEN: '/forbidden',
+} as const
+
+const ADMIN_BASE = '/admin'
+
+export const ADMIN_ROUTES = {
+  BASE: ADMIN_BASE,
+  PRODUCTS: `${ADMIN_BASE}/products`,
+  PRODUCT_NEW: `${ADMIN_BASE}/products/new`,
+  PRODUCT_EDIT: `${ADMIN_BASE}/products/:id`,
+  BRANDS: `${ADMIN_BASE}/brands`,
+  CATEGORIES: `${ADMIN_BASE}/categories`,
+  SPORTS: `${ADMIN_BASE}/sports`,
+  COLORS: `${ADMIN_BASE}/colors`,
+} as const
+
+/** Route segments relative to the admin layout, for nested route definitions. */
+export const ADMIN_ROUTE_SEGMENTS = {
+  PRODUCTS: 'products',
+  PRODUCT_NEW: 'products/new',
+  PRODUCT_EDIT: 'products/:id',
+  BRANDS: 'brands',
+  CATEGORIES: 'categories',
+  SPORTS: 'sports',
+  COLORS: 'colors',
 } as const
 
 export function productDetailPath(slug: string): string {
   return `${ROUTES.PRODUCTS}/${encodeURIComponent(slug)}`
+}
+
+export function adminProductEditPath(id: string): string {
+  return `${ADMIN_ROUTES.PRODUCTS}/${encodeURIComponent(id)}`
 }
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES]

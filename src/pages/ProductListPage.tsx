@@ -18,7 +18,8 @@ import type { FilterPatch } from '@/types/catalog'
 
 export default function ProductListPage() {
   const { t } = useTranslation()
-  const { filters, updateFilters, clearFilters, activeCount } = useProductFilters()
+  const { filters, updateFilters, clearFilters, searchResetSignal, activeCount } =
+    useProductFilters()
   const filterOptions = useCatalogFilters()
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
@@ -143,7 +144,11 @@ export default function ProductListPage() {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <SearchBox value={filters.q} onSearch={(q) => updateFilters({ q }, { replace: true })} />
+        <SearchBox
+          value={filters.q}
+          resetSignal={searchResetSignal}
+          onSearch={(q) => updateFilters({ q }, { replace: true })}
+        />
         <div className="flex items-center justify-between gap-3 sm:justify-end">
           <Button
             variant="outline"

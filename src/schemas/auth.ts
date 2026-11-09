@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   EMAIL_MAX_LENGTH,
+  FULL_NAME_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
   PASSWORD_PATTERN,
   VALIDATION_KEYS,
@@ -25,6 +26,11 @@ export const loginSchema = z.object({
 
 export const registerSchema = z
   .object({
+    fullName: z
+      .string()
+      .trim()
+      .min(1, { message: VALIDATION_KEYS.REQUIRED })
+      .max(FULL_NAME_MAX_LENGTH, { message: VALIDATION_KEYS.FULL_NAME_TOO_LONG }),
     email: emailSchema,
     password: z
       .string()

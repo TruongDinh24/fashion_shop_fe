@@ -1,34 +1,10 @@
 import { z } from 'zod'
+import { nullableImageUrlSchema, requiredImageUrlSchema } from '@/schemas/imageUrl'
 
 const HEX_COLOR_PATTERN = /^#[0-9a-fA-F]{3,8}$/
 
-const SAFE_IMAGE_PROTOCOLS: readonly string[] = ['http:', 'https:']
-const RELATIVE_URL_BASE = 'http://relative.invalid'
-
 const hexColorSchema = z.string().regex(HEX_COLOR_PATTERN)
 const priceSchema = z.number().nonnegative()
-
-function isSafeImageUrl(value: string): boolean {
-  try {
-    // Relative paths resolve against the dummy http base; javascript:, data: etc. are rejected.
-    return SAFE_IMAGE_PROTOCOLS.includes(new URL(value, RELATIVE_URL_BASE).protocol)
-  } catch {
-    return false
-  }
-}
-
-/**
- * An unsafe image URL (javascript:, data:, ...) degrades to "no image" (placeholder) instead of
- * failing the page. Only the URL value is sanitized: a missing key or wrong type still fails
- * validation, so contract drift is not silently hidden.
- */
-const nullableImageUrlSchema = z
-  .string()
-  .nullable()
-  .transform((value) => (value !== null && isSafeImageUrl(value) ? value : null))
-const requiredImageUrlSchema = z
-  .string()
-  .transform((value) => (isSafeImageUrl(value) ? value : ''))
 
 const namedSlugSchema = z.object({
   name: z.string(),

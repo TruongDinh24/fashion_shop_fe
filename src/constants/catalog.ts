@@ -31,6 +31,12 @@ export const FILTER_PARAM = {
 export const PRODUCT_IMAGE_ASPECT = 'aspect-[4/5]'
 export const PRICE_INPUT_STEP = 10000
 export const LOW_STOCK_THRESHOLD = 5
+
+/**
+ * Color/size on the product detail page are listed only, not pickable, until the cart exists.
+ * Flip to `true` when add-to-cart ships: the selection hook and handlers are already wired.
+ */
+export const VARIANTS_SELECTABLE = false
 export const VND_CURRENCY = 'VND'
 
 export const QUERY_KEYS = {

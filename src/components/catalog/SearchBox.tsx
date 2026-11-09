@@ -8,9 +8,18 @@ import { useDebounce } from '@/hooks/useDebounce'
 interface SearchBoxProps {
   value: string
   onSearch: (query: string) => void
+  /** Accessible label; defaults to the shopper catalog text. */
+  label?: string
+  placeholder?: string
+  /**
+   * Bump to discard the draft and show `value` again. "Clear filters" can leave `value` unchanged
+   * (it is already empty) while a draft is still waiting on the debounce; without this signal the
+   * debounce would re-apply the text right after the clear.
+   */
+  resetSignal?: number
 }
 
-export function SearchBox({ value, onSearch }: SearchBoxProps) {
+export function SearchBox({ value, onSearch, label, placeholder, resetSignal }: SearchBoxProps) {
   const { t } = useTranslation()
   const [draft, setDraft] = useState(value)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -35,6 +44,17 @@ export function SearchBox({ value, onSearch }: SearchBoxProps) {
     }
   }, [value])
 
+  // An explicit reset wins over the draft; changing `draft` restarts the debounce, which
+  // cancels the pending commit.
+  const lastResetSignal = useRef(resetSignal)
+  useEffect(() => {
+    if (resetSignal !== lastResetSignal.current) {
+      lastResetSignal.current = resetSignal
+      lastCommitted.current = value
+      setDraft(value)
+    }
+  }, [resetSignal, value])
+
   return (
     <div className="relative w-full" data-testid="search-box">
       <Search
@@ -47,8 +67,8 @@ export function SearchBox({ value, onSearch }: SearchBoxProps) {
         name="q"
         value={draft}
         maxLength={SEARCH_MAX_LENGTH}
-        aria-label={t('catalog.search.label')}
-        placeholder={t('catalog.search.placeholder')}
+        aria-label={label ?? t('catalog.search.label')}
+        placeholder={placeholder ?? t('catalog.search.placeholder')}
         data-testid="search-input"
         onChange={(event) => setDraft(event.target.value)}
         className="h-10 pr-9 pl-9 [&::-webkit-search-cancel-button]:hidden"

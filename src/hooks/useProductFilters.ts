@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams, type SetURLSearchParams } from 'react-router'
 import {
   applyFilterPatch,
@@ -21,6 +21,8 @@ interface LatestUrlState {
 export function useProductFilters() {
   const [searchParams, setSearchParams] = useSearchParams()
   const filters = useMemo(() => parseFilters(searchParams), [searchParams])
+  /** Bumped when the search text is cleared, so the search box can drop a pending draft. */
+  const [searchResetSignal, setSearchResetSignal] = useState(0)
 
   // Callbacks read the newest URL state from a ref, so their identity never changes and
   // they are safe to list in effect dependency arrays. The ref is synced in a layout effect
@@ -54,6 +56,9 @@ export function useProductFilters() {
         sort: existing.sort,
       }
       writeParams(toSearchParams(cleared), false)
+      if (includeSearch) {
+        setSearchResetSignal((signal) => signal + 1)
+      }
     },
     [writeParams],
   )
@@ -62,6 +67,7 @@ export function useProductFilters() {
     filters,
     updateFilters,
     clearFilters,
+    searchResetSignal,
     activeCount: countActiveFilters(filters),
   }
 }

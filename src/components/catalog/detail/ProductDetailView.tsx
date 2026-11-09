@@ -5,7 +5,7 @@ import { ColorSwatches } from '@/components/catalog/detail/ColorSwatches'
 import { ImageGallery } from '@/components/catalog/detail/ImageGallery'
 import { SizeSelector } from '@/components/catalog/detail/SizeSelector'
 import { PriceDisplay } from '@/components/catalog/PriceDisplay'
-import { LOW_STOCK_THRESHOLD } from '@/constants/catalog'
+import { LOW_STOCK_THRESHOLD, VARIANTS_SELECTABLE } from '@/constants/catalog'
 import { ROUTES } from '@/constants/routes'
 import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { buildProductsPath } from '@/lib/catalogQuery'
@@ -27,13 +27,17 @@ interface ProductDetailViewProps {
 export function ProductDetailView({
   product,
   sizeOrder,
-  colorCode,
-  size,
+  colorCode: pickedColorCode,
+  size: pickedSize,
   onColorSelect,
   onSizeSelect,
 }: ProductDetailViewProps) {
   const { t } = useTranslation()
   const lang = useCurrentLanguage()
+
+  // Listing only: with no pick, sizes span all colors, the price is a range and no variant is shown.
+  const colorCode = VARIANTS_SELECTABLE ? pickedColorCode : null
+  const size = VARIANTS_SELECTABLE ? pickedSize : null
 
   const colors = useMemo(() => getColorOptions(product.variants), [product.variants])
 
@@ -79,16 +83,23 @@ export function ProductDetailView({
         {colors.length > 0 ? (
           <section className="flex flex-col gap-3">
             <h2 className="text-sm font-semibold uppercase tracking-wider">
-              {t('catalog.detail.color')}:{' '}
-              <span className="font-normal normal-case text-muted-foreground">
-                {colors.find((color) => color.code === colorCode)?.label ?? t('catalog.detail.selectColor')}
-              </span>
+              {t('catalog.detail.color')}
+              {VARIANTS_SELECTABLE ? (
+                <>
+                  :{' '}
+                  <span className="font-normal normal-case text-muted-foreground">
+                    {colors.find((color) => color.code === colorCode)?.label ??
+                      t('catalog.detail.selectColor')}
+                  </span>
+                </>
+              ) : null}
             </h2>
             <ColorSwatches
               colors={colors}
               selected={colorCode}
               groupLabel={t('catalog.detail.color')}
               unavailableLabel={t('catalog.detail.outOfStock')}
+              selectable={VARIANTS_SELECTABLE}
               onSelect={onColorSelect}
             />
           </section>
@@ -104,9 +115,10 @@ export function ProductDetailView({
               selected={size}
               groupLabel={t('catalog.detail.size')}
               unavailableLabel={t('catalog.detail.outOfStock')}
+              selectable={VARIANTS_SELECTABLE}
               onSelect={onSizeSelect}
             />
-            <StockNote variantStock={selectedVariant} />
+            {VARIANTS_SELECTABLE ? <StockNote variantStock={selectedVariant} /> : null}
           </section>
         ) : null}
 

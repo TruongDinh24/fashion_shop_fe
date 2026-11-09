@@ -26,6 +26,7 @@ export function RegisterForm() {
     // Validate when a field is left, then on every change, so errors clear as soon as fixed.
     mode: 'onTouched',
     defaultValues: {
+      fullName: '',
       email: '',
       password: '',
       confirmPassword: '',
@@ -33,6 +34,7 @@ export function RegisterForm() {
     },
   })
 
+  const fullNameError = translateValidation(errors.fullName?.message)
   const emailError = translateValidation(errors.email?.message)
   const passwordError = translateValidation(errors.password?.message)
   const confirmPasswordError = translateValidation(errors.confirmPassword?.message)
@@ -42,10 +44,25 @@ export function RegisterForm() {
     <form
       noValidate
       data-testid="register-form"
-      onSubmit={handleSubmit(({ email, password }) => mutate({ email, password }))}
+      onSubmit={handleSubmit(({ fullName, email, password }) =>
+        mutate({ fullName, email, password }),
+      )}
       className="space-y-5"
     >
       {error ? <FormError message={t(getAuthErrorKey(error))} /> : null}
+
+      <FormField id="register-full-name" label={t('auth.fields.fullName')} error={fullNameError}>
+        <Input
+          id="register-full-name"
+          type="text"
+          autoComplete="name"
+          placeholder={t('auth.placeholders.fullName')}
+          aria-invalid={fullNameError ? true : undefined}
+          aria-describedby={fullNameError ? 'register-full-name-error' : undefined}
+          className="h-11"
+          {...register('fullName')}
+        />
+      </FormField>
 
       <FormField id="register-email" label={t('auth.fields.email')} error={emailError}>
         <Input

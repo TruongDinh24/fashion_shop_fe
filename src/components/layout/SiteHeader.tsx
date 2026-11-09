@@ -2,14 +2,15 @@ import { Link, NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { buttonVariants } from '@/components/ui/button'
-import { ROUTES } from '@/constants/routes'
+import { ADMIN_ROUTES, ROUTES } from '@/constants/routes'
 import { cn } from '@/lib/utils'
-import { selectIsAuthenticated, useAuthStore } from '@/stores/authStore'
+import { selectIsAdmin, selectIsAuthenticated, useAuthStore } from '@/stores/authStore'
 
 export function SiteHeader() {
   const { t } = useTranslation()
   const user = useAuthStore((state) => state.user)
   const isAuthenticated = useAuthStore(selectIsAuthenticated)
+  const isAdmin = useAuthStore(selectIsAdmin)
 
   return (
     <header
@@ -38,6 +39,15 @@ export function SiteHeader() {
           >
             {t('common.nav.products')}
           </NavLink>
+          {isAdmin ? (
+            <NavLink
+              to={ADMIN_ROUTES.PRODUCTS}
+              data-testid="nav-admin"
+              className="text-sm font-semibold uppercase tracking-wider underline-offset-8 decoration-2 decoration-accent hover:underline"
+            >
+              {t('admin.nav.title')}
+            </NavLink>
+          ) : null}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
