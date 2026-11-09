@@ -9,13 +9,11 @@ export const vi = {
     nav: {
       login: 'Đăng nhập',
       register: 'Đăng ký',
-      products: 'Sản phẩm',
+      loginOrRegister: 'Đăng nhập / Đăng ký',
+      account: 'Tài khoản',
+      logout: 'Đăng xuất',
       home: 'Trang chủ',
     },
-  },
-  home: {
-    subtitle: 'Trang phục thể thao và thời trang năng động, giao tận nhà.',
-    shopNow: 'Mua sắm ngay',
   },
   catalog: {
     title: 'Sản phẩm',
@@ -106,15 +104,6 @@ export const vi = {
     },
   },
   auth: {
-    hero: {
-      eyebrow: 'Bộ sưu tập thể thao mới',
-      quote: 'Trang phục thể thao cho mọi cú bứt phá.',
-      benefits: {
-        shipping: 'Giao hàng nhanh toàn quốc',
-        returns: 'Đổi size dễ dàng',
-        member: 'Ưu đãi dành riêng cho thành viên',
-      },
-    },
     fields: {
       fullName: 'Họ và tên',
       email: 'Email',
@@ -135,8 +124,6 @@ export const vi = {
       submit: 'Đăng nhập',
       submitting: 'Đang đăng nhập...',
       rememberMe: 'Ghi nhớ đăng nhập',
-      noAccount: 'Chưa có tài khoản?',
-      registerLink: 'Đăng ký ngay',
     },
     register: {
       title: 'Tạo tài khoản',
@@ -144,8 +131,6 @@ export const vi = {
       submit: 'Đăng ký',
       submitting: 'Đang tạo tài khoản...',
       acceptTerms: 'Tôi đồng ý với điều khoản mua hàng và chính sách bảo mật',
-      hasAccount: 'Đã có tài khoản?',
-      loginLink: 'Đăng nhập',
     },
     errors: {
       generic: 'Đã có lỗi xảy ra. Vui lòng thử lại.',
@@ -191,7 +176,7 @@ export const vi = {
         resultCount_other: '{{count}} sản phẩm',
         search: {
           label: 'Tìm sản phẩm',
-          placeholder: 'Tìm theo tên hoặc slug...',
+          placeholder: 'Tìm theo tên...',
         },
         filters: {
           status: 'Trạng thái',
@@ -276,7 +261,6 @@ export const vi = {
           category: 'Danh mục',
           sports: 'Môn thể thao',
           name: 'Tên sản phẩm',
-          slug: 'Đường dẫn (slug)',
           description: 'Mô tả',
           size: 'Kích cỡ',
           color: 'Màu sắc',
@@ -285,12 +269,9 @@ export const vi = {
         },
         placeholders: {
           select: 'Chọn...',
-          slugAuto: 'Để trống để tự tạo từ tên',
-          slugKeep: 'Giữ nguyên đường dẫn hiện tại',
           variantPrice: 'Theo giá gốc',
         },
         hints: {
-          slugChange: 'Đổi slug sẽ đổi URL công khai của sản phẩm.',
           sports: 'Chọn tất cả môn thể thao phù hợp.',
         },
         genders: {
@@ -379,10 +360,8 @@ export const vi = {
     attributes: {
       columns: {
         name: 'Tên',
-        slug: 'Slug',
         nameVi: 'Tên (VI)',
         nameEn: 'Tên (EN)',
-        slugVi: 'Slug (VI)',
         sortOrder: 'Thứ tự',
         products: 'Sản phẩm',
         children: 'Danh mục con',
@@ -392,11 +371,8 @@ export const vi = {
       },
       fields: {
         name: 'Tên',
-        slug: 'Slug',
         viName: 'Tên (tiếng Việt)',
-        viSlug: 'Slug (tiếng Việt)',
         enName: 'Tên (tiếng Anh)',
-        enSlug: 'Slug (tiếng Anh)',
         parent: 'Danh mục cha',
         parentNone: 'Không có (cấp cao nhất)',
         parentLockedHint:
@@ -413,9 +389,6 @@ export const vi = {
       },
       shared: {
         loadErrorTitle: 'Không tải được dữ liệu',
-        slugAutoHint: 'Để trống để tự tạo từ tên.',
-        slugWarning:
-          'Đổi slug sẽ đổi đường dẫn công khai. Liên kết cũ sẽ ngừng hoạt động.',
         enOptionalHint: 'Không bắt buộc.',
         enRemoveHint: 'Xóa nội dung tiếng Anh để gỡ bản dịch.',
         usage: {
@@ -475,7 +448,7 @@ export const vi = {
       categoryNotFound: 'Không tìm thấy danh mục.',
       sportNotFound: 'Không tìm thấy môn thể thao.',
       colorNotFound: 'Không tìm thấy màu sắc.',
-      slugTaken: 'Đường dẫn (slug) đã được sử dụng.',
+      slugTaken: 'Tên này đã được sử dụng.',
       skuTaken: 'Mã SKU đã tồn tại.',
       variantTaken: 'Tổ hợp kích cỡ và màu sắc này đã tồn tại.',
       colorCodeTaken: 'Mã màu đã tồn tại.',

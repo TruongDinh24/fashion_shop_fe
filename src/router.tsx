@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { AdminLayout } from '@/components/admin/AdminLayout'
 import { RequireAdmin } from '@/components/admin/RequireAdmin'
+import { LegacyProductsRedirect } from '@/components/layout/LegacyProductsRedirect'
 import { MainLayout } from '@/components/layout/MainLayout'
 import { ADMIN_ROUTE_SEGMENTS, ADMIN_ROUTES, ROUTES } from '@/constants/routes'
 import AdminBrandsPage from '@/pages/admin/AdminBrandsPage'
@@ -10,20 +11,15 @@ import AdminProductFormPage from '@/pages/admin/AdminProductFormPage'
 import AdminProductListPage from '@/pages/admin/AdminProductListPage'
 import AdminSportsPage from '@/pages/admin/AdminSportsPage'
 import ForbiddenPage from '@/pages/ForbiddenPage'
-import HomePage from '@/pages/HomePage'
-import LoginPage from '@/pages/LoginPage'
 import ProductDetailPage from '@/pages/ProductDetailPage'
 import ProductListPage from '@/pages/ProductListPage'
-import RegisterPage from '@/pages/RegisterPage'
 
 export const router = createBrowserRouter([
-  { path: ROUTES.HOME, element: <HomePage /> },
-  { path: ROUTES.LOGIN, element: <LoginPage /> },
-  { path: ROUTES.REGISTER, element: <RegisterPage /> },
   {
     element: <MainLayout />,
     children: [
-      { path: ROUTES.PRODUCTS, element: <ProductListPage /> },
+      { path: ROUTES.HOME, element: <ProductListPage /> },
+      { path: ROUTES.PRODUCTS, element: <LegacyProductsRedirect /> },
       { path: ROUTES.PRODUCT_DETAIL, element: <ProductDetailPage /> },
       { path: ROUTES.FORBIDDEN, element: <ForbiddenPage /> },
     ],

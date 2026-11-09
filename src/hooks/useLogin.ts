@@ -1,20 +1,28 @@
 import { useMutation, type UseMutationResult } from '@tanstack/react-query'
-import { useNavigate } from 'react-router'
-import { USER_ROLES } from '@/constants/auth'
-import { ADMIN_ROUTES, ROUTES } from '@/constants/routes'
+import { useLocation, useNavigate } from 'react-router'
+import { useAuthDialog } from '@/hooks/useAuthDialog'
+import { readReturnPath } from '@/lib/authRedirect'
 import { login } from '@/services/authApi'
 import { useAuthStore } from '@/stores/authStore'
 import type { AuthSession, LoginPayload } from '@/types/auth'
 
 export function useLogin(): UseMutationResult<AuthSession, Error, LoginPayload> {
   const navigate = useNavigate()
+  const location = useLocation()
+  const { close } = useAuthDialog()
   const setSession = useAuthStore((state) => state.setSession)
 
   return useMutation<AuthSession, Error, LoginPayload>({
     mutationFn: login,
     onSuccess: (session) => {
       setSession(session)
-      void navigate(session.user.role === USER_ROLES.ADMIN ? ADMIN_ROUTES.PRODUCTS : ROUTES.HOME)
+      // Sent here by a guarded page (e.g. admin): go back to it. Otherwise stay where you were.
+      const returnPath = readReturnPath(location.state)
+      if (returnPath) {
+        void navigate(returnPath, { replace: true })
+        return
+      }
+      close()
     },
   })
 }

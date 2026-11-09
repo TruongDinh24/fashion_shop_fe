@@ -36,11 +36,6 @@ export default function AdminSportsPage() {
       render: (sport) => sport.translations.en?.name ?? EMPTY_CELL,
     },
     {
-      id: 'slug',
-      header: t('admin.attributes.columns.slugVi'),
-      render: (sport) => <code className="text-xs">{sport.translations.vi.slug}</code>,
-    },
-    {
       id: 'products',
       header: t('admin.attributes.columns.products'),
       render: (sport) => sport.productCount,

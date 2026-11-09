@@ -45,7 +45,7 @@ export function ProductForm({ product, options }: ProductFormProps) {
         {submitError ? <FormErrorBanner error={submitError} /> : null}
 
         <GeneralSection options={options} />
-        <TranslationsSection isEditing={isEditing} />
+        <TranslationsSection />
         <VariantsSection options={options} />
         <ImagesSection
           control={form.control}

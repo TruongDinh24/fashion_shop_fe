@@ -31,11 +31,6 @@ export default function AdminBrandsPage() {
       render: (brand) => <span className="font-medium">{brand.name}</span>,
     },
     {
-      id: 'slug',
-      header: t('admin.attributes.columns.slug'),
-      render: (brand) => <code className="text-xs">{brand.slug}</code>,
-    },
-    {
       id: 'products',
       header: t('admin.attributes.columns.products'),
       render: (brand) => brand.productCount,
@@ -74,7 +69,7 @@ export default function AdminBrandsPage() {
       getName={(brand) => brand.name}
       schema={brandFormSchema}
       toDefaults={brandToFormValues}
-      renderFields={({ form, item }) => <BrandFields form={form} isEdit={item !== null} />}
+      renderFields={({ form }) => <BrandFields form={form} />}
       save={save}
       remove={(brand) => deleteBrand.mutateAsync(brand.id)}
       fieldByCode={ATTRIBUTE_FIELD_BY_CODE.brand}

@@ -1,6 +1,6 @@
 import { LogOut, Store, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, useNavigate } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { ADMIN_NAV_ITEMS } from '@/constants/admin'
 import { ROUTES } from '@/constants/routes'
@@ -14,13 +14,10 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({ open, onClose }: AdminSidebarProps) {
   const { t } = useTranslation()
-  const navigate = useNavigate()
-  const clearSession = useAuthStore((state) => state.clearSession)
+  const logout = useAuthStore((state) => state.logout)
 
-  const handleLogout = () => {
-    clearSession()
-    void navigate(ROUTES.LOGIN)
-  }
+  // RequireAdmin sees the deliberate sign-out and sends the user home.
+  const handleLogout = () => logout()
 
   return (
     <>

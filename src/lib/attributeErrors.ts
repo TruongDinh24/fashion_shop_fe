@@ -2,6 +2,8 @@ import type { FieldPath, FieldValues, UseFormSetError } from 'react-hook-form'
 import type { ApiErrorCode } from '@/constants/api'
 import {
   ATTRIBUTE_VALIDATION_KEYS,
+  NAME_PATH_REPLACEMENT,
+  SLUG_PATH_SUFFIX,
   USAGE_LABEL_KEYS,
   type AttributeValidationKey,
   type UsagePath,
@@ -23,13 +25,14 @@ export function isNotFoundError(error: Error): boolean {
 
 /**
  * Slugs are unique per language, so a 409 names the clashing field in `details[0].path`
- * (e.g. the English slug). Use it when it is a real form field.
+ * (e.g. the English slug). Slugs are not form fields, so it maps onto the matching name field.
  */
 function conflictFieldPath<TValues extends FieldValues>(
   error: ApiError,
   formValues: TValues,
 ): FieldPath<TValues> | null {
-  const path = error.status === HTTP_STATUS.CONFLICT ? error.details[0]?.path : undefined
+  const serverPath = error.status === HTTP_STATUS.CONFLICT ? error.details[0]?.path : undefined
+  const path = serverPath?.replace(SLUG_PATH_SUFFIX, NAME_PATH_REPLACEMENT)
   if (path === undefined || path === '' || !hasValueAtPath(formValues, path)) {
     return null
   }

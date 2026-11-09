@@ -9,6 +9,7 @@ import {
   type ApiErrorCode,
   type HttpMethod,
 } from '@/constants/api'
+import { AUTH_DIALOG_MODES, AUTH_DIALOG_PARAM } from '@/constants/auth'
 import type { Language } from '@/constants/i18n'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/authStore'
@@ -119,8 +120,9 @@ async function readJson(response: Response): Promise<unknown> {
 
 function endSession(): void {
   useAuthStore.getState().clearSession()
-  if (window.location.pathname !== ROUTES.LOGIN) {
-    window.location.assign(ROUTES.LOGIN)
+  const target = `${ROUTES.HOME}?${AUTH_DIALOG_PARAM}=${AUTH_DIALOG_MODES.LOGIN}`
+  if (`${window.location.pathname}${window.location.search}` !== target) {
+    window.location.assign(target)
   }
 }
 

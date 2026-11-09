@@ -153,7 +153,7 @@ export function ProductDetailView({
               {product.sports.map((sport) => (
                 <li key={sport.slug}>
                   <Link
-                    to={buildProductsPath(ROUTES.PRODUCTS, { sport: sport.slug })}
+                    to={buildProductsPath(ROUTES.HOME, { sport: sport.slug })}
                     className="inline-block rounded-full border border-border px-3 py-1 text-xs font-medium hover:border-foreground"
                   >
                     {sport.name}

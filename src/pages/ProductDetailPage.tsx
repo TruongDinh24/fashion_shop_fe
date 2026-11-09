@@ -48,7 +48,7 @@ export default function ProductDetailPage() {
         title={t('catalog.notFound.title')}
         description={t('catalog.notFound.description')}
         actionLabel={t('catalog.notFound.action')}
-        onAction={() => void navigate(ROUTES.PRODUCTS)}
+        onAction={() => void navigate(ROUTES.HOME)}
       />
     )
   }
@@ -77,14 +77,8 @@ export default function ProductDetailPage() {
             <ChevronRight className="size-3" aria-hidden />
           </li>
           <li className="flex items-center gap-1">
-            <Link to={ROUTES.PRODUCTS} className="hover:text-foreground hover:underline">
-              {t('common.nav.products')}
-            </Link>
-            <ChevronRight className="size-3" aria-hidden />
-          </li>
-          <li className="flex items-center gap-1">
             <Link
-              to={buildProductsPath(ROUTES.PRODUCTS, { category: product.category.slug })}
+              to={buildProductsPath(ROUTES.HOME, { category: product.category.slug })}
               className="hover:text-foreground hover:underline"
             >
               {product.category.name}

@@ -1,7 +1,7 @@
 export const ROUTES = {
+  /** The product catalog is the home page. Login and register are a dialog (`?auth=`), not pages. */
   HOME: '/',
-  LOGIN: '/login',
-  REGISTER: '/register',
+  /** Product detail base; the bare `/products` only redirects to HOME for old links. */
   PRODUCTS: '/products',
   PRODUCT_DETAIL: '/products/:slug',
   FORBIDDEN: '/forbidden',

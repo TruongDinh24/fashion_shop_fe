@@ -55,10 +55,10 @@ export function useLocalizedProductRedirect({ product, error, slug }: Params): b
     }
 
     findProductInScope(pendingRef, lang, controller.signal)
-      .then((match) => go(match ? productDetailPath(match.slug) : ROUTES.PRODUCTS))
+      .then((match) => go(match ? productDetailPath(match.slug) : ROUTES.HOME))
       .catch((reason: unknown) => {
         if (!isAbortError(reason)) {
-          go(ROUTES.PRODUCTS)
+          go(ROUTES.HOME)
         }
       })
 

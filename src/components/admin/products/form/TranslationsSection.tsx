@@ -12,10 +12,9 @@ import { FormSection } from './FormSection'
 
 interface TranslationFieldsProps {
   language: TranslationLanguage
-  isEditing: boolean
 }
 
-function TranslationFields({ language, isEditing }: TranslationFieldsProps) {
+function TranslationFields({ language }: TranslationFieldsProps) {
   const { t } = useTranslation()
   const message = useProductFormMessage()
   const {
@@ -25,7 +24,6 @@ function TranslationFields({ language, isEditing }: TranslationFieldsProps) {
 
   const languageErrors = errors.translations?.[language]
   const nameError = message(languageErrors?.name?.message)
-  const slugError = message(languageErrors?.slug?.message)
   const descriptionError = message(languageErrors?.description?.message)
   const idPrefix = `product-form-${language}`
 
@@ -40,27 +38,6 @@ function TranslationFields({ language, isEditing }: TranslationFieldsProps) {
           aria-describedby={nameError ? `${idPrefix}-name-error` : undefined}
           {...register(`translations.${language}.name`)}
         />
-      </FormField>
-
-      <FormField id={`${idPrefix}-slug`} label={t('admin.products.form.fields.slug')} error={slugError}>
-        <Input
-          id={`${idPrefix}-slug`}
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          className="h-10"
-          placeholder={t(
-            isEditing
-              ? 'admin.products.form.placeholders.slugKeep'
-              : 'admin.products.form.placeholders.slugAuto',
-          )}
-          aria-invalid={slugError ? true : undefined}
-          aria-describedby={slugError ? `${idPrefix}-slug-error` : undefined}
-          {...register(`translations.${language}.slug`)}
-        />
-        {isEditing ? (
-          <p className="text-xs text-muted-foreground">{t('admin.products.form.hints.slugChange')}</p>
-        ) : null}
       </FormField>
 
       <FormField
@@ -79,7 +56,7 @@ function TranslationFields({ language, isEditing }: TranslationFieldsProps) {
   )
 }
 
-function EnglishPanel({ isEditing }: { isEditing: boolean }) {
+function EnglishPanel() {
   const { t } = useTranslation()
   const { setValue, control } = useFormContext<ProductFormValues>()
   const hasEnglish = useWatch({ control, name: 'hasEnglish' })
@@ -104,7 +81,7 @@ function EnglishPanel({ isEditing }: { isEditing: boolean }) {
 
   return (
     <div className="space-y-4">
-      <TranslationFields language="en" isEditing={isEditing} />
+      <TranslationFields language="en" />
       <Button
         type="button"
         variant="destructive"
@@ -117,11 +94,7 @@ function EnglishPanel({ isEditing }: { isEditing: boolean }) {
   )
 }
 
-interface TranslationsSectionProps {
-  isEditing: boolean
-}
-
-export function TranslationsSection({ isEditing }: TranslationsSectionProps) {
+export function TranslationsSection() {
   const { t } = useTranslation()
   const {
     formState: { errors },
@@ -153,10 +126,10 @@ export function TranslationsSection({ isEditing }: TranslationsSectionProps) {
         </TabsList>
 
         <TabsContent value="vi" keepMounted className="pt-2">
-          <TranslationFields language="vi" isEditing={isEditing} />
+          <TranslationFields language="vi" />
         </TabsContent>
         <TabsContent value="en" keepMounted className="pt-2">
-          <EnglishPanel isEditing={isEditing} />
+          <EnglishPanel />
         </TabsContent>
       </Tabs>
     </FormSection>

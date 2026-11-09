@@ -11,13 +11,11 @@ export const en: Translation = {
     nav: {
       login: 'Log in',
       register: 'Sign up',
-      products: 'Products',
+      loginOrRegister: 'Log in / Sign up',
+      account: 'Account',
+      logout: 'Log out',
       home: 'Home',
     },
-  },
-  home: {
-    subtitle: 'Sportswear and active fashion, delivered to your door.',
-    shopNow: 'Shop now',
   },
   catalog: {
     title: 'Products',
@@ -108,15 +106,6 @@ export const en: Translation = {
     },
   },
   auth: {
-    hero: {
-      eyebrow: 'New sportswear collection',
-      quote: 'Sportswear for every breakthrough.',
-      benefits: {
-        shipping: 'Fast nationwide delivery',
-        returns: 'Easy size exchanges',
-        member: 'Exclusive member offers',
-      },
-    },
     fields: {
       fullName: 'Full name',
       email: 'Email',
@@ -137,8 +126,6 @@ export const en: Translation = {
       submit: 'Log in',
       submitting: 'Logging in...',
       rememberMe: 'Remember me',
-      noAccount: "Don't have an account?",
-      registerLink: 'Sign up now',
     },
     register: {
       title: 'Create account',
@@ -146,8 +133,6 @@ export const en: Translation = {
       submit: 'Sign up',
       submitting: 'Creating account...',
       acceptTerms: 'I agree to the purchase terms and privacy policy',
-      hasAccount: 'Already have an account?',
-      loginLink: 'Log in',
     },
     errors: {
       generic: 'Something went wrong. Please try again.',
@@ -193,7 +178,7 @@ export const en: Translation = {
         resultCount_other: '{{count}} products',
         search: {
           label: 'Search products',
-          placeholder: 'Search by name or slug...',
+          placeholder: 'Search by name...',
         },
         filters: {
           status: 'Status',
@@ -278,7 +263,6 @@ export const en: Translation = {
           category: 'Category',
           sports: 'Sports',
           name: 'Product name',
-          slug: 'Slug',
           description: 'Description',
           size: 'Size',
           color: 'Color',
@@ -287,12 +271,9 @@ export const en: Translation = {
         },
         placeholders: {
           select: 'Select...',
-          slugAuto: 'Leave empty to generate from the name',
-          slugKeep: 'Keep the current slug',
           variantPrice: 'Use base price',
         },
         hints: {
-          slugChange: 'Changing the slug changes the product public URL.',
           sports: 'Select every sport that applies.',
         },
         genders: {
@@ -381,10 +362,8 @@ export const en: Translation = {
     attributes: {
       columns: {
         name: 'Name',
-        slug: 'Slug',
         nameVi: 'Name (VI)',
         nameEn: 'Name (EN)',
-        slugVi: 'Slug (VI)',
         sortOrder: 'Order',
         products: 'Products',
         children: 'Sub-categories',
@@ -394,11 +373,8 @@ export const en: Translation = {
       },
       fields: {
         name: 'Name',
-        slug: 'Slug',
         viName: 'Name (Vietnamese)',
-        viSlug: 'Slug (Vietnamese)',
         enName: 'Name (English)',
-        enSlug: 'Slug (English)',
         parent: 'Parent category',
         parentNone: 'None (top level)',
         parentLockedHint: 'This category has sub-categories, so it cannot get a parent.',
@@ -414,8 +390,6 @@ export const en: Translation = {
       },
       shared: {
         loadErrorTitle: 'Could not load data',
-        slugAutoHint: 'Leave empty to generate it from the name.',
-        slugWarning: 'Changing the slug changes the public URL. Old links will stop working.',
         enOptionalHint: 'Optional.',
         enRemoveHint: 'Clear the English text to remove the translation.',
         usage: {
@@ -475,7 +449,7 @@ export const en: Translation = {
       categoryNotFound: 'Category not found.',
       sportNotFound: 'Sport not found.',
       colorNotFound: 'Color not found.',
-      slugTaken: 'This slug is already in use.',
+      slugTaken: 'This name is already in use.',
       skuTaken: 'This SKU already exists.',
       variantTaken: 'This size and color combination already exists.',
       colorCodeTaken: 'This color code already exists.',

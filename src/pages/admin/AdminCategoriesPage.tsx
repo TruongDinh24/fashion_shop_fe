@@ -50,11 +50,6 @@ export default function AdminCategoriesPage() {
       render: (category) => category.translations.en?.name ?? EMPTY_CELL,
     },
     {
-      id: 'slug',
-      header: t('admin.attributes.columns.slugVi'),
-      render: (category) => <code className="text-xs">{category.translations.vi.slug}</code>,
-    },
-    {
       id: 'sortOrder',
       header: t('admin.attributes.columns.sortOrder'),
       render: (category) => category.sortOrder,

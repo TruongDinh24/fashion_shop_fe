@@ -49,7 +49,6 @@ export function AdminProductTable({
             </TableCell>
             <TableCell className="max-w-64">
               <p className="truncate font-medium">{product.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{product.slug}</p>
             </TableCell>
             <TableCell>{product.brand.name}</TableCell>
             <TableCell>{product.category.name}</TableCell>

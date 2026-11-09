@@ -23,52 +23,40 @@ import type {
 } from '@/types/adminAttributes'
 
 /*
- * Form values -> API payloads. PATCH payloads only carry what changed: renaming must not send
- * the slug (the public URL would change), and the server rejects an empty PATCH, so every
- * update builder returns null when nothing changed.
+ * Form values -> API payloads. Slugs are never edited in the UI and never sent: the server derives
+ * them from the name on create and keeps them on rename. PATCH payloads only carry what changed,
+ * and the server rejects an empty PATCH, so every update builder returns null when nothing changed.
  */
 
 interface TextInput {
   name: string
-  slug?: string
-}
-
-interface TextPatch {
-  name?: string
-  slug?: string
 }
 
 interface TranslationsPatch {
-  vi?: TextPatch
-  en?: TextPatch | null
+  vi?: TextInput
+  en?: TextInput | null
 }
 
 interface TextValues {
   name: string
-  slug: string
 }
 
-const EMPTY_TEXT: TextValues = { name: '', slug: '' }
+const EMPTY_TEXT: TextValues = { name: '' }
 
 function isEmptyObject(value: object): boolean {
   return Object.keys(value).length === 0
 }
 
-/** An empty slug means "derive it from the name": leave the key out. */
 function toTextInput(values: TextValues): TextInput {
-  return values.slug === '' ? { name: values.name } : { name: values.name, slug: values.slug }
+  return { name: values.name }
 }
 
-function diffText(next: TextValues, prev: LocalizedText): TextPatch | null {
-  const patch: TextPatch = {
-    ...(next.name !== prev.name ? { name: next.name } : {}),
-    ...(next.slug !== '' && next.slug !== prev.slug ? { slug: next.slug } : {}),
-  }
-  return isEmptyObject(patch) ? null : patch
+function diffText(next: TextValues, prev: LocalizedText): TextInput | null {
+  return next.name !== prev.name ? { name: next.name } : null
 }
 
 function toTextValues(text: LocalizedText | null): TextValues {
-  return text === null ? EMPTY_TEXT : { name: text.name, slug: text.slug }
+  return text === null ? EMPTY_TEXT : { name: text.name }
 }
 
 function toTranslationValues(translations: LocalizedTranslations | null): TranslationFormValues {
@@ -89,7 +77,7 @@ function buildTranslationsCreate(values: TranslationFormValues): {
 function buildEnglishPatch(
   next: TextValues,
   prev: LocalizedText | null,
-): TextPatch | TextInput | null | undefined {
+): TextInput | null | undefined {
   if (next.name === '') {
     return prev === null ? undefined : null
   }
@@ -115,22 +103,18 @@ function buildTranslationsPatch(
 /* Brands */
 
 export function brandToFormValues(brand: AdminBrand | null): BrandFormValues {
-  return { name: brand?.name ?? '', slug: brand?.slug ?? '' }
+  return { name: brand?.name ?? '' }
 }
 
 export function buildCreateBrandPayload(values: BrandFormValues): CreateBrandPayload {
-  return values.slug === '' ? { name: values.name } : { name: values.name, slug: values.slug }
+  return { name: values.name }
 }
 
 export function buildUpdateBrandPayload(
   values: BrandFormValues,
   brand: AdminBrand,
 ): UpdateBrandPayload | null {
-  const patch: UpdateBrandPayload = {
-    ...(values.name !== brand.name ? { name: values.name } : {}),
-    ...(values.slug !== '' && values.slug !== brand.slug ? { slug: values.slug } : {}),
-  }
-  return isEmptyObject(patch) ? null : patch
+  return values.name !== brand.name ? { name: values.name } : null
 }
 
 /* Categories */

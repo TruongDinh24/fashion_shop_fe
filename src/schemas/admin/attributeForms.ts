@@ -13,19 +13,13 @@ import {
 const requiredText = z.string().trim().min(1, ATTRIBUTE_VALIDATION_KEYS.REQUIRED)
 const optionalText = z.string().trim()
 
-const viTextSchema = z.object({ name: requiredText, slug: optionalText })
+/** Slugs are not form fields: the server derives and keeps them. English is optional. */
+const translationsSchema = z.object({
+  vi: z.object({ name: requiredText }),
+  en: z.object({ name: optionalText }),
+})
 
-/** English is optional, but a slug without a name cannot create a translation. */
-const enTextSchema = z
-  .object({ name: optionalText, slug: optionalText })
-  .refine((value) => value.slug === '' || value.name !== '', {
-    path: ['name'],
-    message: ATTRIBUTE_VALIDATION_KEYS.REQUIRED,
-  })
-
-const translationsSchema = z.object({ vi: viTextSchema, en: enTextSchema })
-
-export const brandFormSchema = z.object({ name: requiredText, slug: optionalText })
+export const brandFormSchema = z.object({ name: requiredText })
 
 export const categoryFormSchema = z.object({
   parentId: z.string(),

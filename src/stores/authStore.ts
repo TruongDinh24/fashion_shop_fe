@@ -12,12 +12,23 @@ interface AuthState {
   user: AuthUser | null
   accessToken: string | null
   setSession: (session: AuthSession) => void
+  /** Session ended by the system (401 / expired): guards send the user to the login dialog. */
   clearSession: () => void
+  /** Session ended on purpose: guards send the user home instead of asking to log in again. */
+  logout: () => void
+  /** True after `logout` until the next login. */
+  signedOutByUser: boolean
   /** The server answered 403: keep the token but stop showing admin screens. */
   revokeAdminRole: () => void
 }
 
 const initialSession = loadStoredSession()
+
+function dropStoredSession(): void {
+  removeStoredSession()
+  // Cached admin data must not outlive the session it was fetched for.
+  queryClient.clear()
+}
 
 /**
  * The session lives in sessionStorage so a reload keeps the admin signed in, while closing
@@ -27,15 +38,18 @@ const initialSession = loadStoredSession()
 export const useAuthStore = create<AuthState>()((set, get) => ({
   user: initialSession?.user ?? null,
   accessToken: initialSession?.accessToken ?? null,
+  signedOutByUser: false,
   setSession: (session) => {
     saveStoredSession(session)
-    set({ user: session.user, accessToken: session.accessToken })
+    set({ user: session.user, accessToken: session.accessToken, signedOutByUser: false })
   },
   clearSession: () => {
-    removeStoredSession()
-    // Cached admin data must not outlive the session it was fetched for.
-    queryClient.clear()
+    dropStoredSession()
     set({ user: null, accessToken: null })
+  },
+  logout: () => {
+    dropStoredSession()
+    set({ user: null, accessToken: null, signedOutByUser: true })
   },
   revokeAdminRole: () => {
     const { user, accessToken } = get()

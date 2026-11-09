@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { ROUTES } from '@/constants/routes'
+import { loginDialogTarget } from '@/lib/authRedirect'
 import { selectIsAdmin, selectIsAuthenticated, useAuthStore } from '@/stores/authStore'
 
 /**
@@ -11,8 +12,19 @@ export function RequireAdmin() {
   const isAuthenticated = useAuthStore(selectIsAuthenticated)
   const isAdmin = useAuthStore(selectIsAdmin)
 
+  const signedOutByUser = useAuthStore((state) => state.signedOutByUser)
+
   if (!isAuthenticated) {
-    return <Navigate to={ROUTES.LOGIN} replace state={{ from: location.pathname }} />
+    if (signedOutByUser) {
+      return <Navigate to={ROUTES.HOME} replace />
+    }
+    return (
+      <Navigate
+        to={loginDialogTarget()}
+        replace
+        state={{ from: `${location.pathname}${location.search}` }}
+      />
+    )
   }
   if (!isAdmin) {
     return <Navigate to={ROUTES.FORBIDDEN} replace />

@@ -32,6 +32,10 @@ export interface UseProductFormResult {
   submit: (event?: BaseSyntheticEvent) => Promise<void>
 }
 
+/** The slug is derived from the name and has no input, so a slug clash is shown on the name. */
+const SLUG_PATH_SUFFIX = /\.slug$/
+const NAME_PATH_SUFFIX = '.name'
+
 /**
  * A 409 names the clashing field in `details[].path`; show it next to the field. A path that is
  * not a field of the form (e.g. a bare `slug`) is left to the banner, which lists every detail.
@@ -43,9 +47,10 @@ function applyConflictErrors(
 ): void {
   const values = form.getValues()
   for (const detail of error.details) {
-    if (detail.path !== '' && hasValueAtPath(values, detail.path)) {
+    const path = detail.path.replace(SLUG_PATH_SUFFIX, NAME_PATH_SUFFIX)
+    if (path !== '' && hasValueAtPath(values, path)) {
       // hasValueAtPath confirmed the server path exists in the form values.
-      form.setError(detail.path as FieldPath<ProductFormValues>, { type: 'server', message })
+      form.setError(path as FieldPath<ProductFormValues>, { type: 'server', message })
     }
   }
 }

@@ -32,12 +32,16 @@ export const USAGE_LABEL_KEYS = {
 
 export type UsagePath = keyof typeof USAGE_LABEL_KEYS
 
+/** A slug is derived from the name and has no input, so a slug clash is shown on the name. */
+export const SLUG_PATH_SUFFIX = /(^|\.)slug$/
+export const NAME_PATH_REPLACEMENT = '$1name'
+
 export const ATTRIBUTE_FIELD_BY_CODE = {
-  brand: { BRAND_SLUG_TAKEN: 'slug' },
+  brand: { BRAND_SLUG_TAKEN: 'name' },
   category: {
-    CATEGORY_SLUG_TAKEN: 'translations.vi.slug',
+    CATEGORY_SLUG_TAKEN: 'translations.vi.name',
     CATEGORY_PARENT_INVALID: 'parentId',
   },
-  sport: { SPORT_SLUG_TAKEN: 'translations.vi.slug' },
+  sport: { SPORT_SLUG_TAKEN: 'translations.vi.name' },
   color: { COLOR_CODE_TAKEN: 'code', COLOR_CODE_IMMUTABLE: 'code' },
 } as const
