@@ -3,11 +3,14 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 import { CART_STORAGE_KEY, CART_STORAGE_VERSION, MIN_QTY } from '@/constants/cart'
 import {
   addLine,
+  applyStockLimits,
   clampQuantity,
   getItemCount,
   getLineMax,
   getSubtotal,
   removeLine,
+  removeLines,
+  removeOrderedLines,
   setLineQuantity,
 } from '@/lib/cart'
 import {
@@ -16,6 +19,7 @@ import {
   type CartLine,
   type PersistedCart,
 } from '@/schemas/cart'
+import type { OrderItemInput, StockLimit } from '@/types/order'
 
 interface CartState {
   lines: CartLine[]
@@ -23,6 +27,12 @@ interface CartState {
   addItem: (line: CartLine) => void
   updateQuantity: (variantId: string, quantity: number) => void
   removeItem: (variantId: string) => void
+  /** Removes several lines at once (lines the server refused). */
+  removeItems: (variantIds: readonly string[]) => void
+  /** Lowers lines to the stock the server reported. */
+  applyStockLimits: (limits: readonly StockLimit[]) => void
+  /** Removes exactly what a placed order contained; lines added meanwhile are kept. */
+  removeOrderedItems: (ordered: readonly OrderItemInput[]) => void
   clear: () => void
   open: () => void
   close: () => void
@@ -93,6 +103,12 @@ export const useCartStore = create<CartState>()(
       updateQuantity: (variantId, quantity) =>
         set((state) => ({ lines: setLineQuantity(state.lines, variantId, quantity) })),
       removeItem: (variantId) => set((state) => ({ lines: removeLine(state.lines, variantId) })),
+      removeItems: (variantIds) =>
+        set((state) => ({ lines: removeLines(state.lines, variantIds) })),
+      applyStockLimits: (limits) =>
+        set((state) => ({ lines: applyStockLimits(state.lines, limits) })),
+      removeOrderedItems: (ordered) =>
+        set((state) => ({ lines: removeOrderedLines(state.lines, ordered) })),
       clear: () => set({ lines: [] }),
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),

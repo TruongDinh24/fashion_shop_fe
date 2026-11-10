@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router'
 import { AdminLayout } from '@/components/admin/AdminLayout'
 import { RequireAdmin } from '@/components/admin/RequireAdmin'
+import { RequireAuth } from '@/components/auth/RequireAuth'
 import { LegacyProductsRedirect } from '@/components/layout/LegacyProductsRedirect'
 import { MainLayout } from '@/components/layout/MainLayout'
 import { ADMIN_ROUTE_SEGMENTS, ADMIN_ROUTES, ROUTES } from '@/constants/routes'
@@ -10,7 +11,10 @@ import AdminColorsPage from '@/pages/admin/AdminColorsPage'
 import AdminProductFormPage from '@/pages/admin/AdminProductFormPage'
 import AdminProductListPage from '@/pages/admin/AdminProductListPage'
 import AdminSportsPage from '@/pages/admin/AdminSportsPage'
+import CheckoutPage from '@/pages/CheckoutPage'
 import ForbiddenPage from '@/pages/ForbiddenPage'
+import OrderDetailPage from '@/pages/OrderDetailPage'
+import OrderListPage from '@/pages/OrderListPage'
 import ProductDetailPage from '@/pages/ProductDetailPage'
 import ProductListPage from '@/pages/ProductListPage'
 
@@ -22,6 +26,14 @@ export const router = createBrowserRouter([
       { path: ROUTES.PRODUCTS, element: <LegacyProductsRedirect /> },
       { path: ROUTES.PRODUCT_DETAIL, element: <ProductDetailPage /> },
       { path: ROUTES.FORBIDDEN, element: <ForbiddenPage /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: ROUTES.CHECKOUT, element: <CheckoutPage /> },
+          { path: ROUTES.ORDERS, element: <OrderListPage /> },
+          { path: ROUTES.ORDER_DETAIL, element: <OrderDetailPage /> },
+        ],
+      },
     ],
   },
   {

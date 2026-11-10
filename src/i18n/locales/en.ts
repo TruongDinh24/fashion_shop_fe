@@ -1,6 +1,8 @@
+import { ordersEn } from './orders.en'
 import type { Translation } from './vi'
 
 export const en: Translation = {
+  ...ordersEn,
   common: {
     appName: 'Bứt Phá',
     language: 'Language',
@@ -15,6 +17,7 @@ export const en: Translation = {
       account: 'Account',
       logout: 'Log out',
       home: 'Home',
+      myOrders: 'My orders',
     },
   },
   catalog: {
@@ -124,9 +127,9 @@ export const en: Translation = {
     },
     continueShopping: 'Continue shopping',
     subtotal: 'Subtotal',
-    shippingNote: 'Shipping and discounts are calculated at checkout.',
-    checkout: 'Checkout',
-    checkoutSoon: 'Coming soon',
+    shippingNote: 'Shipping fee and total are confirmed when you place your order.',
+    placeOrder: 'Place order',
+    tooManyLines: 'An order can hold at most {{max}} different items. Remove some to check out.',
     remove: 'Remove {{name}} ({{variant}}) from cart',
     increase: 'Increase quantity',
     decrease: 'Decrease quantity',
@@ -508,5 +511,8 @@ export const en: Translation = {
     passwordPattern: 'Password must contain both letters and numbers.',
     passwordMismatch: 'Passwords do not match.',
     termsRequired: 'You must accept the terms to continue.',
+    phoneInvalid: 'Enter a valid Vietnamese phone number (e.g. 0901 234 567).',
+    tooLong: 'Use at most {{max}} characters.',
+    invalid: 'This value is invalid.',
   },
 }

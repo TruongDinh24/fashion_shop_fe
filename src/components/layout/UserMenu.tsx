@@ -1,4 +1,4 @@
-import { ChevronDown, LayoutDashboard, LogOut, User } from 'lucide-react'
+import { ChevronDown, LayoutDashboard, LogOut, Package, User } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { ADMIN_ROUTES } from '@/constants/routes'
+import { ADMIN_ROUTES, ROUTES } from '@/constants/routes'
 import { selectIsAdmin, useAuthStore } from '@/stores/authStore'
 import type { AuthUser } from '@/types/auth'
 
@@ -45,6 +45,10 @@ export function UserMenu({ user }: UserMenuProps) {
           <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem render={<Link to={ROUTES.ORDERS} data-testid="nav-my-orders" />}>
+          <Package />
+          {t('common.nav.myOrders')}
+        </DropdownMenuItem>
         {isAdmin ? (
           <DropdownMenuItem
             render={<Link to={ADMIN_ROUTES.PRODUCTS} data-testid="nav-admin" />}

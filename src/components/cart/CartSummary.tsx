@@ -1,16 +1,27 @@
-import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { MAX_ORDER_LINES } from '@/constants/cart'
+import { ROUTES } from '@/constants/routes'
 import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { formatPrice } from '@/lib/formatPrice'
-import { selectCartSubtotal, useCartStore } from '@/stores/cartStore'
+import { selectCartLines, selectCartSubtotal, useCartStore } from '@/stores/cartStore'
 
-/** Subtotal and a checkout button that stays disabled until checkout exists. */
+/** Subtotal and the "Place order" button. Rendered only when the cart has lines. */
 export function CartSummary() {
   const { t } = useTranslation()
   const lang = useCurrentLanguage()
+  const navigate = useNavigate()
+  const lines = useCartStore(selectCartLines)
   const subtotal = useCartStore(selectCartSubtotal)
-  const soonNoteId = useId()
+  const close = useCartStore((state) => state.close)
+  const tooManyLines = lines.length > MAX_ORDER_LINES
+
+  // Login is checked by the checkout route itself, which brings the shopper back afterwards.
+  const goToCheckout = () => {
+    close()
+    void navigate(ROUTES.CHECKOUT)
+  }
 
   return (
     <div data-testid="cart-summary" className="flex flex-col gap-3 border-t border-border p-4">
@@ -21,21 +32,20 @@ export function CartSummary() {
         </span>
       </div>
       <p className="text-xs text-muted-foreground">{t('cart.shippingNote')}</p>
+      {tooManyLines ? (
+        <p role="alert" data-testid="cart-too-many-lines" className="text-xs text-destructive">
+          {t('cart.tooManyLines', { max: MAX_ORDER_LINES })}
+        </p>
+      ) : null}
       <Button
         size="lg"
-        disabled
-        aria-describedby={soonNoteId}
-        data-testid="cart-checkout"
-        className="h-12 w-full font-heading text-lg font-bold uppercase tracking-wide"
+        data-testid="cart-place-order"
+        disabled={tooManyLines}
+        onClick={goToCheckout}
+        className="h-12 w-full bg-accent font-heading text-lg font-bold uppercase tracking-wide text-accent-foreground hover:bg-accent/85"
       >
-        {t('cart.checkout')}
+        {t('cart.placeOrder')}
       </Button>
-      <p
-        id={soonNoteId}
-        className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground"
-      >
-        {t('cart.checkoutSoon')}
-      </p>
     </div>
   )
 }

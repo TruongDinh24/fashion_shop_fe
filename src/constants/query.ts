@@ -17,6 +17,17 @@ export const SHOPPER_QUERY_PREFIXES: readonly (readonly string[])[] = [
 ]
 
 /**
+ * The signed-in shopper's orders. Codes are case-insensitive on the server, so they are
+ * upper-cased here to keep one cache entry per order.
+ */
+export const ORDER_QUERY_KEYS = {
+  all: ['orders'] as const,
+  lists: ['orders', 'list'] as const,
+  list: (params: object) => ['orders', 'list', params] as const,
+  detail: (code: string) => ['orders', 'detail', code.toUpperCase()] as const,
+} as const
+
+/**
  * Admin query keys. Mutations invalidate by prefix (`ADMIN_QUERY_KEYS.products.all`), so every
  * list/detail key of an entity must start with that entity's `all` key.
  */

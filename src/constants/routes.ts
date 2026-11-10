@@ -5,7 +5,13 @@ export const ROUTES = {
   PRODUCTS: '/products',
   PRODUCT_DETAIL: '/products/:slug',
   FORBIDDEN: '/forbidden',
+  CHECKOUT: '/checkout',
+  ORDERS: '/orders',
+  ORDER_DETAIL: '/orders/:code',
 } as const
+
+/** Route param name of ORDER_DETAIL. */
+export const ORDER_CODE_ROUTE_PARAM = 'code'
 
 const ADMIN_BASE = '/admin'
 
@@ -33,6 +39,10 @@ export const ADMIN_ROUTE_SEGMENTS = {
 
 export function productDetailPath(slug: string): string {
   return `${ROUTES.PRODUCTS}/${encodeURIComponent(slug)}`
+}
+
+export function orderDetailPath(code: string): string {
+  return `${ROUTES.ORDERS}/${encodeURIComponent(code)}`
 }
 
 export function adminProductEditPath(id: string): string {

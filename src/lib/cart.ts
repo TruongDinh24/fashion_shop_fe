@@ -1,6 +1,8 @@
 import { MAX_QTY_PER_LINE, MIN_QTY } from '@/constants/cart'
+import { ORDER_LIMITS } from '@/constants/order'
 import type { CartLine } from '@/schemas/cart'
 import type { ProductDetail, ProductVariant } from '@/schemas/catalog'
+import type { OrderItemInput, StockLimit } from '@/types/order'
 
 type LineLimits = Pick<CartLine, 'stockQuantity'>
 
@@ -48,6 +50,74 @@ export function setLineQuantity(
 
 export function removeLine(lines: readonly CartLine[], variantId: string): CartLine[] {
   return lines.filter((line) => line.variantId !== variantId)
+}
+
+export function removeLines(lines: readonly CartLine[], variantIds: readonly string[]): CartLine[] {
+  const removed = new Set(variantIds)
+  return lines.filter((line) => !removed.has(line.variantId))
+}
+
+/**
+ * Lowers lines to the stock the server reported (409 INSUFFICIENT_STOCK). The known stock is
+ * updated too, so the quantity stepper cannot go back above it. Lines with nothing left are
+ * dropped. Several lines sharing one sku split the available amount in cart order.
+ */
+export function applyStockLimits(
+  lines: readonly CartLine[],
+  limits: readonly StockLimit[],
+): CartLine[] {
+  const remaining = new Map(limits.map((limit) => [limit.sku, limit.available]))
+  return lines.flatMap((line): CartLine[] => {
+    const sku = line.sku.trim()
+    const budget = remaining.get(sku)
+    if (budget === undefined) {
+      return [line]
+    }
+    const quantity = Math.min(line.quantity, budget)
+    remaining.set(sku, budget - quantity)
+    return quantity < MIN_QTY ? [] : [{ ...line, quantity, stockQuantity: budget }]
+  })
+}
+
+/**
+ * Takes out of the cart what an order just bought: each sent quantity is subtracted from the
+ * lines of that sku (cart order) and emptied lines are dropped. Anything added while the order
+ * was in flight (other skus, or extra quantity) stays in the cart.
+ */
+export function removeOrderedLines(
+  lines: readonly CartLine[],
+  ordered: readonly OrderItemInput[],
+): CartLine[] {
+  const remaining = new Map<string, number>()
+  for (const item of ordered) {
+    remaining.set(item.sku, (remaining.get(item.sku) ?? 0) + item.quantity)
+  }
+  return lines.flatMap((line): CartLine[] => {
+    const sku = line.sku.trim()
+    const toRemove = remaining.get(sku) ?? 0
+    const taken = Math.min(line.quantity, toRemove)
+    remaining.set(sku, toRemove - taken)
+    const quantity = line.quantity - taken
+    return quantity < MIN_QTY ? [] : [{ ...line, quantity }]
+  })
+}
+
+/**
+ * Order lines for `POST /orders`: lines without a sku are skipped and lines sharing a sku are
+ * merged (the server rejects duplicates), capped at the per-line order maximum.
+ */
+export function toOrderItems(lines: readonly CartLine[]): OrderItemInput[] {
+  const totals = new Map<string, number>()
+  for (const line of lines) {
+    const sku = line.sku.trim()
+    if (sku !== '') {
+      totals.set(sku, (totals.get(sku) ?? 0) + line.quantity)
+    }
+  }
+  return [...totals].map(([sku, quantity]) => ({
+    sku,
+    quantity: Math.min(quantity, ORDER_LIMITS.MAX_QUANTITY),
+  }))
 }
 
 export function getItemCount(lines: readonly CartLine[]): number {

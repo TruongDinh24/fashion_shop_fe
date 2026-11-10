@@ -1,14 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { AUTH_ERROR_KEYS } from '@/constants/auth'
-import { VALIDATION_KEYS, type ValidationKey } from '@/constants/validation'
+import { decodeValidationMessage } from '@/lib/validationMessage'
 
-const VALIDATION_KEY_LIST: readonly string[] = Object.values(VALIDATION_KEYS)
-
-function isValidationKey(message: string): message is ValidationKey {
-  return VALIDATION_KEY_LIST.includes(message)
-}
-
-/** Translates the i18n key a zod schema attached to a field error. */
+/** Translates the i18n key (optionally `key|max`) a zod schema attached to a field error. */
 export function useValidationMessage(): (message: string | undefined) => string | undefined {
   const { t } = useTranslation()
 
@@ -16,7 +10,10 @@ export function useValidationMessage(): (message: string | undefined) => string 
     if (message === undefined) {
       return undefined
     }
-
-    return isValidationKey(message) ? t(message) : t(AUTH_ERROR_KEYS.GENERIC)
+    const decoded = decodeValidationMessage(message)
+    if (decoded === null) {
+      return t(AUTH_ERROR_KEYS.GENERIC)
+    }
+    return decoded.max === undefined ? t(decoded.key) : t(decoded.key, { max: decoded.max })
   }
 }

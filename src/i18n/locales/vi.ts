@@ -1,4 +1,7 @@
+import { ordersVi } from './orders.vi'
+
 export const vi = {
+  ...ordersVi,
   common: {
     appName: 'Bứt Phá',
     language: 'Ngôn ngữ',
@@ -13,6 +16,7 @@ export const vi = {
       account: 'Tài khoản',
       logout: 'Đăng xuất',
       home: 'Trang chủ',
+      myOrders: 'Đơn hàng của tôi',
     },
   },
   catalog: {
@@ -122,9 +126,9 @@ export const vi = {
     },
     continueShopping: 'Tiếp tục mua sắm',
     subtotal: 'Tạm tính',
-    shippingNote: 'Phí vận chuyển và giảm giá được tính ở bước thanh toán.',
-    checkout: 'Thanh toán',
-    checkoutSoon: 'Sắp ra mắt',
+    shippingNote: 'Phí vận chuyển và tổng tiền sẽ được xác nhận khi đặt hàng.',
+    placeOrder: 'Đặt hàng',
+    tooManyLines: 'Mỗi đơn hàng tối đa {{max}} sản phẩm khác nhau. Hãy bớt sản phẩm để đặt hàng.',
     remove: 'Xóa {{name}} ({{variant}}) khỏi giỏ',
     increase: 'Tăng số lượng',
     decrease: 'Giảm số lượng',
@@ -507,6 +511,9 @@ export const vi = {
     passwordPattern: 'Mật khẩu phải gồm cả chữ và số.',
     passwordMismatch: 'Mật khẩu xác nhận không khớp.',
     termsRequired: 'Bạn cần đồng ý với điều khoản để tiếp tục.',
+    phoneInvalid: 'Số điện thoại không hợp lệ (ví dụ: 0901 234 567).',
+    tooLong: 'Tối đa {{max}} ký tự.',
+    invalid: 'Giá trị không hợp lệ.',
   },
 }
 

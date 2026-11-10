@@ -14,11 +14,15 @@ import type { Language } from '@/constants/i18n'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/authStore'
 
-export interface ApiErrorDetail {
-  path: string
-  message: string
-  code?: string
-}
+const errorDetailSchema = z.object({
+  path: z.string(),
+  message: z.string(),
+  code: z.string().optional(),
+  /** Machine-readable facts about the detail (e.g. `{ requested, available }` for stock). */
+  context: z.record(z.string(), z.json()).optional(),
+})
+
+export type ApiErrorDetail = z.infer<typeof errorDetailSchema>
 
 interface ApiErrorOptions {
   requestId?: string
@@ -56,12 +60,6 @@ export interface ApiRequestOptions {
   lang?: Language
   signal?: AbortSignal
 }
-
-const errorDetailSchema = z.object({
-  path: z.string(),
-  message: z.string(),
-  code: z.string().optional(),
-})
 
 const errorEnvelopeSchema = z.object({
   success: z.literal(false),
