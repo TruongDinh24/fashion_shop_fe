@@ -24,6 +24,8 @@ export const ADMIN_ROUTES = {
   CATEGORIES: `${ADMIN_BASE}/categories`,
   SPORTS: `${ADMIN_BASE}/sports`,
   COLORS: `${ADMIN_BASE}/colors`,
+  ORDERS: `${ADMIN_BASE}/orders`,
+  ORDER_DETAIL: `${ADMIN_BASE}/orders/:${ORDER_CODE_ROUTE_PARAM}`,
 } as const
 
 /** Route segments relative to the admin layout, for nested route definitions. */
@@ -35,6 +37,8 @@ export const ADMIN_ROUTE_SEGMENTS = {
   CATEGORIES: 'categories',
   SPORTS: 'sports',
   COLORS: 'colors',
+  ORDERS: 'orders',
+  ORDER_DETAIL: `orders/:${ORDER_CODE_ROUTE_PARAM}`,
 } as const
 
 export function productDetailPath(slug: string): string {
@@ -47,6 +51,11 @@ export function orderDetailPath(code: string): string {
 
 export function adminProductEditPath(id: string): string {
   return `${ADMIN_ROUTES.PRODUCTS}/${encodeURIComponent(id)}`
+}
+
+/** Admin order detail; reads the same `code` param as ORDER_DETAIL. */
+export function adminOrderDetailPath(code: string): string {
+  return `${ADMIN_ROUTES.ORDERS}/${encodeURIComponent(code)}`
 }
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES]

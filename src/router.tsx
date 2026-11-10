@@ -8,6 +8,8 @@ import { ADMIN_ROUTE_SEGMENTS, ADMIN_ROUTES, ROUTES } from '@/constants/routes'
 import AdminBrandsPage from '@/pages/admin/AdminBrandsPage'
 import AdminCategoriesPage from '@/pages/admin/AdminCategoriesPage'
 import AdminColorsPage from '@/pages/admin/AdminColorsPage'
+import AdminOrderDetailPage from '@/pages/admin/AdminOrderDetailPage'
+import AdminOrderListPage from '@/pages/admin/AdminOrderListPage'
 import AdminProductFormPage from '@/pages/admin/AdminProductFormPage'
 import AdminProductListPage from '@/pages/admin/AdminProductListPage'
 import AdminSportsPage from '@/pages/admin/AdminSportsPage'
@@ -51,6 +53,8 @@ export const router = createBrowserRouter([
           { path: ADMIN_ROUTE_SEGMENTS.CATEGORIES, element: <AdminCategoriesPage /> },
           { path: ADMIN_ROUTE_SEGMENTS.SPORTS, element: <AdminSportsPage /> },
           { path: ADMIN_ROUTE_SEGMENTS.COLORS, element: <AdminColorsPage /> },
+          { path: ADMIN_ROUTE_SEGMENTS.ORDERS, element: <AdminOrderListPage /> },
+          { path: ADMIN_ROUTE_SEGMENTS.ORDER_DETAIL, element: <AdminOrderDetailPage /> },
         ],
       },
     ],

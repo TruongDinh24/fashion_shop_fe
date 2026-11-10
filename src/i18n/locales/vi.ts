@@ -1,3 +1,4 @@
+import { adminOrdersVi } from './adminOrders.vi'
 import { ordersVi } from './orders.vi'
 
 export const vi = {
@@ -174,8 +175,10 @@ export const vi = {
     },
   },
   admin: {
+    orders: adminOrdersVi,
     nav: {
       title: 'Quản trị',
+      orders: 'Đơn hàng',
       menu: 'Menu quản trị',
       openMenu: 'Mở menu',
       closeMenu: 'Đóng menu',
@@ -501,6 +504,8 @@ export const vi = {
       uploadTooManyFiles: 'Chỉ được tải lên tối đa 50 ảnh một lần.',
       storageNotConfigured: 'Chức năng tải ảnh hiện không khả dụng.',
       storageUploadFailed: 'Tải ảnh thất bại. Vui lòng thử lại.',
+      orderNotFound: 'Không tìm thấy đơn hàng. Có thể đơn đã bị xóa.',
+      orderTransitionInvalid: 'Không thể chuyển đơn hàng sang trạng thái này lúc này.',
     },
   },
   validation: {

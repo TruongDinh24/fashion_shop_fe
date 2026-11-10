@@ -2,6 +2,7 @@ import { API_ERROR_CODES, type ApiErrorCode } from '@/constants/api'
 import { ADMIN_ROUTES } from '@/constants/routes'
 
 export const ADMIN_NAV_ITEMS = [
+  { to: ADMIN_ROUTES.ORDERS, labelKey: 'admin.nav.orders', testId: 'admin-nav-orders' },
   { to: ADMIN_ROUTES.PRODUCTS, labelKey: 'admin.nav.products', testId: 'admin-nav-products' },
   { to: ADMIN_ROUTES.BRANDS, labelKey: 'admin.nav.brands', testId: 'admin-nav-brands' },
   { to: ADMIN_ROUTES.CATEGORIES, labelKey: 'admin.nav.categories', testId: 'admin-nav-categories' },
@@ -56,6 +57,8 @@ export const ADMIN_ERROR_KEYS = {
   UPLOAD_TOO_MANY_FILES: 'admin.errors.uploadTooManyFiles',
   STORAGE_NOT_CONFIGURED: 'admin.errors.storageNotConfigured',
   STORAGE_UPLOAD_FAILED: 'admin.errors.storageUploadFailed',
+  ORDER_NOT_FOUND: 'admin.errors.orderNotFound',
+  ORDER_TRANSITION_INVALID: 'admin.errors.orderTransitionInvalid',
 } as const
 
 export type AdminErrorKey = (typeof ADMIN_ERROR_KEYS)[keyof typeof ADMIN_ERROR_KEYS]
@@ -90,6 +93,8 @@ export const ADMIN_ERROR_KEY_BY_CODE: Readonly<Partial<Record<ApiErrorCode, Admi
   [API_ERROR_CODES.UPLOAD_TOO_MANY_FILES]: ADMIN_ERROR_KEYS.UPLOAD_TOO_MANY_FILES,
   [API_ERROR_CODES.STORAGE_NOT_CONFIGURED]: ADMIN_ERROR_KEYS.STORAGE_NOT_CONFIGURED,
   [API_ERROR_CODES.STORAGE_UPLOAD_FAILED]: ADMIN_ERROR_KEYS.STORAGE_UPLOAD_FAILED,
+  [API_ERROR_CODES.ORDER_NOT_FOUND]: ADMIN_ERROR_KEYS.ORDER_NOT_FOUND,
+  [API_ERROR_CODES.ORDER_STATUS_TRANSITION_INVALID]: ADMIN_ERROR_KEYS.ORDER_TRANSITION_INVALID,
   [API_ERROR_CODES.NETWORK_ERROR]: ADMIN_ERROR_KEYS.NETWORK,
   [API_ERROR_CODES.RATE_LIMITED]: ADMIN_ERROR_KEYS.RATE_LIMITED,
 }

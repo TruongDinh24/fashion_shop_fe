@@ -1,3 +1,4 @@
+import { adminOrdersEn } from './adminOrders.en'
 import { ordersEn } from './orders.en'
 import type { Translation } from './vi'
 
@@ -175,8 +176,10 @@ export const en: Translation = {
     },
   },
   admin: {
+    orders: adminOrdersEn,
     nav: {
       title: 'Admin',
+      orders: 'Orders',
       menu: 'Admin menu',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
@@ -501,6 +504,8 @@ export const en: Translation = {
       uploadTooManyFiles: 'You can upload at most 50 images at once.',
       storageNotConfigured: 'Image upload is unavailable.',
       storageUploadFailed: 'Upload failed. Please try again.',
+      orderNotFound: 'Order not found. It may have been removed.',
+      orderTransitionInvalid: 'This status change is not allowed for the order right now.',
     },
   },
   validation: {

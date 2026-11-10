@@ -18,6 +18,22 @@ export const ORDER_PROGRESS_STEPS: readonly OrderStatus[] = [
   ORDER_STATUS.DELIVERED,
 ]
 
+/**
+ * Allowed next statuses (orders-api-handoff.md section 3). The server enforces the same map and
+ * answers 409 ORDER_STATUS_TRANSITION_INVALID on any other move. `delivered` and `cancelled` are terminal.
+ */
+export const ORDER_STATUS_TRANSITIONS = {
+  pending: [ORDER_STATUS.CONFIRMED, ORDER_STATUS.CANCELLED],
+  confirmed: [ORDER_STATUS.SHIPPING, ORDER_STATUS.CANCELLED],
+  shipping: [ORDER_STATUS.DELIVERED],
+  delivered: [],
+  cancelled: [],
+} as const satisfies Record<OrderStatus, readonly OrderStatus[]>
+
+export function nextOrderStatuses(status: OrderStatus): readonly OrderStatus[] {
+  return ORDER_STATUS_TRANSITIONS[status]
+}
+
 export const ORDER_STATUS_LABEL_KEYS = {
   pending: 'orders.status.pending',
   confirmed: 'orders.status.confirmed',

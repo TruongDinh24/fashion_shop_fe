@@ -56,4 +56,11 @@ export const ADMIN_QUERY_KEYS = {
   options: {
     all: ['admin', 'catalog-options'] as const,
   },
+  /** Codes are upper-cased like ORDER_QUERY_KEYS so one order has one cache entry. */
+  orders: {
+    all: ['admin', 'orders'] as const,
+    lists: ['admin', 'orders', 'list'] as const,
+    list: (params: object) => ['admin', 'orders', 'list', params] as const,
+    detail: (code: string) => ['admin', 'orders', 'detail', code.toUpperCase()] as const,
+  },
 } as const
