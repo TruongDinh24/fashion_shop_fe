@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { AddToCartSection } from '@/components/catalog/detail/AddToCartSection'
 import { ColorSwatches } from '@/components/catalog/detail/ColorSwatches'
 import { ImageGallery } from '@/components/catalog/detail/ImageGallery'
 import { SizeSelector } from '@/components/catalog/detail/SizeSelector'
@@ -131,6 +132,10 @@ export function ProductDetailView({
             />
             {VARIANTS_SELECTABLE ? <StockNote variantStock={selectedVariant} /> : null}
           </section>
+        ) : null}
+
+        {VARIANTS_SELECTABLE && product.variants.length > 0 ? (
+          <AddToCartSection product={product} variant={selectedVariant} />
         ) : null}
 
         {product.description ? (

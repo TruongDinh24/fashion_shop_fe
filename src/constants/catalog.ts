@@ -33,10 +33,10 @@ export const PRICE_INPUT_STEP = 10000
 export const LOW_STOCK_THRESHOLD = 5
 
 /**
- * Color/size on the product detail page are listed only, not pickable, until the cart exists.
- * Flip to `true` when add-to-cart ships: the selection hook and handlers are already wired.
+ * Color/size on the product detail page are pickable and drive add-to-cart.
+ * Set to `false` to fall back to a listing-only view (no selection, no add-to-cart button).
  */
-export const VARIANTS_SELECTABLE = false
+export const VARIANTS_SELECTABLE: boolean = true
 export const VND_CURRENCY = 'VND'
 
 export const QUERY_KEYS = {

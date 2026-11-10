@@ -1,6 +1,8 @@
 import { Outlet } from 'react-router'
 import { AuthDialog } from '@/components/auth/AuthDialog'
+import { CartSheet } from '@/components/cart/CartSheet'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { Toaster } from '@/components/ui/sonner'
 
 export function MainLayout() {
   return (
@@ -10,6 +12,9 @@ export function MainLayout() {
         <Outlet />
       </main>
       <AuthDialog />
+      <CartSheet />
+      {/* Bottom-center keeps toasts clear of the right-side cart drawer. */}
+      <Toaster position="bottom-center" />
     </div>
   )
 }

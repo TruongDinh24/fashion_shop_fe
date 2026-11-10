@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { CartButton } from '@/components/cart/CartButton'
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { UserMenu } from '@/components/layout/UserMenu'
 import { Button } from '@/components/ui/button'
@@ -30,6 +31,7 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
+          <CartButton />
           {isAuthenticated && user ? (
             <UserMenu user={user} />
           ) : (
