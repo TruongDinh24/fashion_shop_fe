@@ -37,11 +37,12 @@ export const SLUG_PATH_SUFFIX = /(^|\.)slug$/
 export const NAME_PATH_REPLACEMENT = '$1name'
 
 export const ATTRIBUTE_FIELD_BY_CODE = {
-  brand: { BRAND_SLUG_TAKEN: 'name' },
+  brand: { BRAND_SLUG_TAKEN: 'name', BRAND_NAME_TAKEN: 'name' },
   category: {
-    CATEGORY_SLUG_TAKEN: 'translations.vi.name',
+    CATEGORY_SLUG_TAKEN: 'name',
+    CATEGORY_NAME_TAKEN: 'name',
     CATEGORY_PARENT_INVALID: 'parentId',
   },
-  sport: { SPORT_SLUG_TAKEN: 'translations.vi.name' },
+  sport: { SPORT_SLUG_TAKEN: 'name', SPORT_NAME_TAKEN: 'name' },
   color: { COLOR_CODE_TAKEN: 'code', COLOR_CODE_IMMUTABLE: 'code' },
 } as const

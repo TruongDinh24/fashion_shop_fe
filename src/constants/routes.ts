@@ -19,6 +19,7 @@ export const ADMIN_ROUTES = {
   BASE: ADMIN_BASE,
   PRODUCTS: `${ADMIN_BASE}/products`,
   PRODUCT_NEW: `${ADMIN_BASE}/products/new`,
+  PRODUCT_IMPORT: `${ADMIN_BASE}/products/import`,
   PRODUCT_EDIT: `${ADMIN_BASE}/products/:id`,
   BRANDS: `${ADMIN_BASE}/brands`,
   CATEGORIES: `${ADMIN_BASE}/categories`,
@@ -32,6 +33,7 @@ export const ADMIN_ROUTES = {
 export const ADMIN_ROUTE_SEGMENTS = {
   PRODUCTS: 'products',
   PRODUCT_NEW: 'products/new',
+  PRODUCT_IMPORT: 'products/import',
   PRODUCT_EDIT: 'products/:id',
   BRANDS: 'brands',
   CATEGORIES: 'categories',

@@ -4,7 +4,6 @@ import { useFieldArray, useFormContext } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { SIZE_DATALIST_ID } from '@/constants/adminProductForm'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { emptyVariant } from '@/lib/adminProductForm'
 import { variantLabel } from '@/lib/adminVariantLabel'
 import type { AdminCatalogOptions } from '@/schemas/admin/options'
@@ -19,7 +18,6 @@ interface VariantsSectionProps {
 
 export function VariantsSection({ options }: VariantsSectionProps) {
   const { t } = useTranslation()
-  const language = useCurrentLanguage()
   const { control, getValues, setValue } = useFormContext<ProductFormValues>()
   const { fields, append, remove } = useFieldArray({ control, name: 'variants' })
   const [pendingRemoval, setPendingRemoval] = useState<number | null>(null)
@@ -47,7 +45,7 @@ export function VariantsSection({ options }: VariantsSectionProps) {
   const pendingLabel =
     pendingRemoval === null
       ? null
-      : variantLabel(getValues(`variants.${pendingRemoval}`), options.colors, language)
+      : variantLabel(getValues(`variants.${pendingRemoval}`), options.colors)
 
   return (
     <FormSection

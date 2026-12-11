@@ -7,7 +7,6 @@ import { StateMessage } from '@/components/catalog/StateMessage'
 import { API_ERROR_CODES } from '@/constants/api'
 import { ROUTES } from '@/constants/routes'
 import { useCatalogFilters } from '@/hooks/useCatalogFilters'
-import { useLocalizedProductRedirect } from '@/hooks/useLocalizedProductRedirect'
 import { useProduct } from '@/hooks/useProduct'
 import { useVariantSelection } from '@/hooks/useVariantSelection'
 import { ApiError } from '@/lib/apiClient'
@@ -22,19 +21,9 @@ export default function ProductDetailPage() {
   const { slug = '' } = useParams()
   const { data: product, error, isPending, refetch } = useProduct(slug)
   const { data: filterOptions } = useCatalogFilters()
-  const isResolving = useLocalizedProductRedirect({ product, error, slug })
   const variantSelection = useVariantSelection(product)
 
   const isNotFound = error instanceof ApiError && error.code === API_ERROR_CODES.PRODUCT_NOT_FOUND
-
-  if (isResolving) {
-    return (
-      <div data-testid="product-detail-resolving" role="status">
-        <span className="sr-only">{t('catalog.detail.switchingLanguage')}</span>
-        <ProductDetailSkeleton />
-      </div>
-    )
-  }
 
   if (isPending) {
     return <ProductDetailSkeleton />

@@ -1,6 +1,6 @@
 import { Controller, type UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { TranslationFields } from '@/components/admin/attributes/TranslationFields'
+import { NameField } from '@/components/admin/attributes/NameField'
 import { FormField } from '@/components/auth/FormField'
 import { Input } from '@/components/ui/input'
 import {
@@ -25,14 +25,13 @@ interface CategoryFieldsProps {
 export function CategoryFields({ form, category, categories }: CategoryFieldsProps) {
   const { t } = useTranslation()
   const fieldError = useAttributeFieldError(form)
-  const isEdit = category !== null
   const parentLocked = isParentLocked(category)
 
   const parentItems = [
     { value: NO_PARENT_VALUE, label: t('admin.attributes.fields.parentNone') },
     ...getParentCandidates(categories, category).map((candidate) => ({
       value: candidate.id,
-      label: candidate.translations.vi.name,
+      label: candidate.name,
     })),
   ]
 
@@ -92,7 +91,7 @@ export function CategoryFields({ form, category, categories }: CategoryFieldsPro
         />
       </FormField>
 
-      <TranslationFields form={form} idPrefix="category" isEdit={isEdit} />
+      <NameField form={form} idPrefix="category" />
     </>
   )
 }

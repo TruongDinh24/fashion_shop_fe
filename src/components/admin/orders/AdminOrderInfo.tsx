@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import type { Language } from '@/constants/i18n'
 import { formatDateTime } from '@/lib/formatDate'
 import type { AdminOrderDetail } from '@/schemas/admin/order'
 
 interface AdminOrderInfoProps {
   order: AdminOrderDetail
-  language: Language
 }
 
 interface InfoRowProps {
@@ -26,7 +24,7 @@ function InfoRow({ label, value, testId }: InfoRowProps) {
 }
 
 /** Customer account and timestamps. The server keeps no status history, only these times. */
-export function AdminOrderInfo({ order, language }: AdminOrderInfoProps) {
+export function AdminOrderInfo({ order }: AdminOrderInfoProps) {
   const { t } = useTranslation()
 
   return (
@@ -55,26 +53,21 @@ export function AdminOrderInfo({ order, language }: AdminOrderInfoProps) {
         <dl className="space-y-1 text-sm">
           <InfoRow
             label={t('admin.orders.detail.createdAt')}
-            value={formatDateTime(order.createdAt, language)}
+            value={formatDateTime(order.createdAt)}
             testId="admin-order-created-at"
           />
           <InfoRow
             label={t('admin.orders.detail.updatedAt')}
-            value={formatDateTime(order.updatedAt, language)}
+            value={formatDateTime(order.updatedAt)}
             testId="admin-order-updated-at"
           />
           {order.cancelledAt ? (
             <InfoRow
               label={t('admin.orders.detail.cancelledAt')}
-              value={formatDateTime(order.cancelledAt, language)}
+              value={formatDateTime(order.cancelledAt)}
               testId="admin-order-cancelled-at"
             />
           ) : null}
-          <InfoRow
-            label={t('admin.orders.detail.locale')}
-            value={order.locale}
-            testId="admin-order-locale"
-          />
         </dl>
       </section>
     </div>

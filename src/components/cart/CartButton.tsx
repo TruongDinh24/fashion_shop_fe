@@ -2,6 +2,8 @@ import { ShoppingBag } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { CART_BADGE_MAX } from '@/constants/cart'
+import { INK_GHOST_BUTTON_CLASSES } from '@/constants/home'
+import { cn } from '@/lib/utils'
 import { selectCartIsOpen, selectCartItemCount, useCartStore } from '@/stores/cartStore'
 
 /** Header cart icon with the total quantity as a badge. */
@@ -21,7 +23,7 @@ export function CartButton() {
       aria-haspopup="dialog"
       aria-expanded={isOpen}
       onClick={open}
-      className="relative"
+      className={cn('relative', INK_GHOST_BUTTON_CLASSES)}
     >
       <ShoppingBag aria-hidden className="size-5" />
       {count > 0 ? (

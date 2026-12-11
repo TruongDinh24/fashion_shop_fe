@@ -35,7 +35,6 @@ export const orderLineSchema = z.object({
 export const orderDetailSchema = z.object({
   code: z.string(),
   status: orderStatusSchema,
-  locale: z.string(),
   currency: z.string(),
   subtotal: moneySchema,
   shippingFee: moneySchema,

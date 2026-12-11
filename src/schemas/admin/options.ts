@@ -1,31 +1,22 @@
 import { z } from 'zod'
-import { colorLabelsSchema } from './color'
-import { localizedTranslationsSchema } from './common'
 
-const optionBrandSchema = z.object({
+const optionRefSchema = z.object({
   id: z.string(),
   name: z.string(),
   slug: z.string(),
 })
 
-const optionSportSchema = z.object({
-  id: z.string(),
-  translations: localizedTranslationsSchema,
-})
+const optionBrandSchema = optionRefSchema
+const optionSportSchema = optionRefSchema
 
-const optionCategoryChildSchema = z.object({
-  id: z.string(),
-  translations: localizedTranslationsSchema,
-})
-
-const optionCategorySchema = optionCategoryChildSchema.extend({
-  children: z.array(optionCategoryChildSchema),
+const optionCategorySchema = optionRefSchema.extend({
+  children: z.array(optionRefSchema),
 })
 
 const optionColorSchema = z.object({
   code: z.string(),
+  label: z.string(),
   hex: z.string().nullable(),
-  labels: colorLabelsSchema,
 })
 
 export const adminCatalogOptionsSchema = z.object({

@@ -1,9 +1,10 @@
 import { z } from 'zod'
-import { localizedTranslationsSchema, timestampSchema } from './common'
+import { timestampSchema } from './common'
 
 export const adminSportSchema = z.object({
   id: z.string(),
-  translations: localizedTranslationsSchema,
+  name: z.string(),
+  slug: z.string(),
   productCount: z.number().int(),
   createdAt: timestampSchema,
 })

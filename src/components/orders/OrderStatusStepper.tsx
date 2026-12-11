@@ -6,7 +6,6 @@ import {
   ORDER_STATUS_LABEL_KEYS,
   type OrderStatus,
 } from '@/constants/order'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { formatDateTime } from '@/lib/formatDate'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +17,6 @@ interface OrderStatusStepperProps {
 /** pending -> confirmed -> shipping -> delivered; a cancelled order replaces the steps entirely. */
 export function OrderStatusStepper({ status, cancelledAt }: OrderStatusStepperProps) {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
 
   if (status === ORDER_STATUS.CANCELLED) {
     return (
@@ -34,7 +32,7 @@ export function OrderStatusStepper({ status, cancelledAt }: OrderStatusStepperPr
           </p>
           {cancelledAt ? (
             <p className="text-sm text-muted-foreground">
-              {t('orders.detail.cancelledAt', { date: formatDateTime(cancelledAt, lang) })}
+              {t('orders.detail.cancelledAt', { date: formatDateTime(cancelledAt) })}
             </p>
           ) : null}
         </div>

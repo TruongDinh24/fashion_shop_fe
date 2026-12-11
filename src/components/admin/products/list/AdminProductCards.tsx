@@ -7,12 +7,7 @@ import { AdminProductStatusBadge } from './AdminProductStatusBadge'
 import { AdminProductThumb } from './AdminProductThumb'
 
 /** Mobile layout (below md): one card per product instead of a wide table. */
-export function AdminProductCards({
-  items,
-  language,
-  onArchive,
-  onRestore,
-}: AdminProductListViewProps) {
+export function AdminProductCards({ items, onArchive, onRestore }: AdminProductListViewProps) {
   const { t } = useTranslation()
 
   return (
@@ -33,12 +28,12 @@ export function AdminProductCards({
               {product.brand.name} · {product.category.name}
             </p>
             <p className="text-sm font-semibold tabular-nums">
-              {formatPrice(product.basePrice, language)}
+              {formatPrice(product.basePrice)}
             </p>
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs text-muted-foreground">
                 {t('admin.products.list.columns.updatedAt')}:{' '}
-                {formatDateTime(product.updatedAt, language)}
+                {formatDateTime(product.updatedAt)}
               </p>
               <AdminProductRowActions
                 product={product}

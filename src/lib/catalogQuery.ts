@@ -8,7 +8,6 @@ import {
   type SortValue,
 } from '@/constants/catalog'
 import type { QueryParams } from '@/lib/apiClient'
-import type { CatalogFilters } from '@/schemas/catalog'
 import type { FilterPatch, ProductFilters } from '@/types/catalog'
 
 export const EMPTY_FILTERS: ProductFilters = {
@@ -119,23 +118,6 @@ export function countActiveFilters(filters: ProductFilters): number {
   ]
   const priceActive = filters.minPrice !== null || filters.maxPrice !== null
   return values.filter(Boolean).length + (priceActive ? 1 : 0)
-}
-
-/**
- * Category and sport slugs are language-specific. Returns the same object when every slug is
- * known to `options`, otherwise a copy with the unknown ones cleared.
- */
-export function dropUnknownSlugs(filters: ProductFilters, options: CatalogFilters): ProductFilters {
-  const knownCategories = new Set(
-    options.categories.flatMap((node) => [node.slug, ...node.children.map((child) => child.slug)]),
-  )
-  const knownSports = new Set(options.sports.map((sport) => sport.slug))
-  const category = knownCategories.has(filters.category) ? filters.category : ''
-  const sport = knownSports.has(filters.sport) ? filters.sport : ''
-
-  return category === filters.category && sport === filters.sport
-    ? filters
-    : { ...filters, category, sport }
 }
 
 /** `/products?...` link that applies `patch` on top of empty filters (no hand-built query strings). */

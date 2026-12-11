@@ -2,7 +2,6 @@ import { Menu } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet } from 'react-router'
-import { LanguageSwitcher } from '@/components/common/LanguageSwitcher'
 import { Button } from '@/components/ui/button'
 import { Toaster } from '@/components/ui/sonner'
 import { useAuthStore } from '@/stores/authStore'
@@ -30,7 +29,6 @@ export function AdminLayout() {
             <Menu />
           </Button>
           <div className="flex-1" />
-          <LanguageSwitcher />
           {user ? (
             <span data-testid="admin-user" className="hidden text-sm font-medium sm:inline">
               {user.fullName || user.email}

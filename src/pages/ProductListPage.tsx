@@ -1,5 +1,5 @@
 import { PackageSearch, SlidersHorizontal, TriangleAlert } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FilterPanel } from '@/components/catalog/filters/FilterPanel'
 import { Pagination } from '@/components/catalog/Pagination'
@@ -7,14 +7,15 @@ import { ProductGrid, ProductGridSkeleton } from '@/components/catalog/ProductGr
 import { SearchBox } from '@/components/catalog/SearchBox'
 import { SortSelect } from '@/components/catalog/SortSelect'
 import { StateMessage } from '@/components/catalog/StateMessage'
+import { HeroBanner } from '@/components/home/HeroBanner'
+import { SportStrip } from '@/components/home/SportStrip'
 import { Button } from '@/components/ui/button'
+import { PRODUCT_SECTION_ID } from '@/constants/home'
 import { useCatalogFilters } from '@/hooks/useCatalogFilters'
 import { useProductFilters } from '@/hooks/useProductFilters'
 import { useProducts } from '@/hooks/useProducts'
 import { getCatalogErrorMessageKey } from '@/lib/apiErrorMessage'
-import { dropUnknownSlugs } from '@/lib/catalogQuery'
 import { cn } from '@/lib/utils'
-import type { FilterPatch } from '@/types/catalog'
 
 export default function ProductListPage() {
   const { t } = useTranslation()
@@ -24,54 +25,18 @@ export default function ProductListPage() {
   const [isFilterOpen, setIsFilterOpen] = useState(false)
 
   const options = filterOptions.data
-  const isOptionsFresh = options !== undefined && !filterOptions.isPlaceholderData
-
-  // Category/sport slugs are language-specific. Hold the product query until the current
-  // language's options can validate them, then query with unknown slugs already stripped, so a
-  // switch never sends the old language's slugs. If the options request fails we stop waiting
-  // and let the API answer.
-  const hasLanguageSlug = filters.category !== '' || filters.sport !== ''
-  const canQueryProducts = !hasLanguageSlug || isOptionsFresh || filterOptions.isError
-  const queryFilters = useMemo(
-    () => (options && isOptionsFresh ? dropUnknownSlugs(filters, options) : filters),
-    [filters, options, isOptionsFresh],
-  )
-  const products = useProducts(queryFilters, canQueryProducts)
+  const products = useProducts(filters)
   const pagination = products.data?.pagination
   const canClearAll = activeCount > 0 || filters.q !== ''
 
-  // One effect, one URL write: two effects calling updateFilters in the same commit would
-  // overwrite each other because both build from the same captured search params.
+  // A shared URL can point past the last page. Trust totals only from the current query,
+  // never from keepPreviousData placeholders (Back button).
   useEffect(() => {
-    const patch: FilterPatch = {}
-
-    // Mirror the stripped slugs into the URL so it matches what is being queried.
-    if (queryFilters.category !== filters.category) {
-      patch.category = queryFilters.category
-    }
-    if (queryFilters.sport !== filters.sport) {
-      patch.sport = queryFilters.sport
-    }
-
-    // A shared URL can point past the last page. Trust totals only from the current query,
-    // never from keepPreviousData placeholders (Back button, language switch).
     const hasFreshPagination = pagination !== undefined && !products.isPlaceholderData
     if (hasFreshPagination && pagination.totalPages > 0 && filters.page > pagination.totalPages) {
-      patch.page = pagination.totalPages
+      updateFilters({ page: pagination.totalPages }, { replace: true })
     }
-
-    if (Object.keys(patch).length > 0) {
-      updateFilters(patch, { replace: true })
-    }
-  }, [
-    queryFilters,
-    filters.category,
-    filters.sport,
-    filters.page,
-    pagination,
-    products.isPlaceholderData,
-    updateFilters,
-  ])
+  }, [filters.page, pagination, products.isPlaceholderData, updateFilters])
 
   function handlePageChange(page: number) {
     updateFilters({ page })
@@ -128,10 +93,16 @@ export default function ProductListPage() {
 
   return (
     <div data-testid="product-list-page" className="flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <h1 className="font-heading text-5xl font-bold uppercase leading-none">
+      <HeroBanner />
+      <SportStrip
+        sports={options?.sports}
+        selected={filters.sport}
+        onSelect={(sport) => updateFilters({ sport })}
+      />
+      <div id={PRODUCT_SECTION_ID} className="flex scroll-mt-24 flex-col gap-1">
+        <h2 className="font-heading text-5xl font-bold uppercase leading-none">
           {t('catalog.title')}
-        </h1>
+        </h2>
         {pagination ? (
           <p
             data-testid="result-count"

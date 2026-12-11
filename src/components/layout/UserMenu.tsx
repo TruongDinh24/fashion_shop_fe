@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { INK_GHOST_BUTTON_CLASSES } from '@/constants/home'
 import { ADMIN_ROUTES, ROUTES } from '@/constants/routes'
 import { selectIsAdmin, useAuthStore } from '@/stores/authStore'
 import type { AuthUser } from '@/types/auth'
@@ -31,7 +32,14 @@ export function UserMenu({ user }: UserMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="lg" data-testid="header-user-menu" />}
+        render={
+          <Button
+            variant="ghost"
+            size="lg"
+            className={INK_GHOST_BUTTON_CLASSES}
+            data-testid="header-user-menu"
+          />
+        }
         aria-label={t('common.nav.account')}
       >
         <User aria-hidden />

@@ -3,14 +3,12 @@ import { useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { MAX_ORDER_LINES } from '@/constants/cart'
 import { ROUTES } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { formatPrice } from '@/lib/formatPrice'
 import { selectCartLines, selectCartSubtotal, useCartStore } from '@/stores/cartStore'
 
 /** Subtotal and the "Place order" button. Rendered only when the cart has lines. */
 export function CartSummary() {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
   const navigate = useNavigate()
   const lines = useCartStore(selectCartLines)
   const subtotal = useCartStore(selectCartSubtotal)
@@ -28,7 +26,7 @@ export function CartSummary() {
       <div className="flex items-baseline justify-between gap-4">
         <span className="text-sm font-semibold uppercase tracking-wider">{t('cart.subtotal')}</span>
         <span data-testid="cart-subtotal" className="text-xl font-bold tabular-nums">
-          {formatPrice(subtotal, lang)}
+          {formatPrice(subtotal)}
         </span>
       </div>
       <p className="text-xs text-muted-foreground">{t('cart.shippingNote')}</p>

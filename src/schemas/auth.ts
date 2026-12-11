@@ -9,7 +9,7 @@ import {
 
 /**
  * Schemas carry i18n keys, never display text. Components translate the key
- * at render time so errors follow the active language.
+ * at render time so the text lives in the locale file, not in the schema.
  */
 const emailSchema = z
   .string()

@@ -11,6 +11,7 @@ import AdminColorsPage from '@/pages/admin/AdminColorsPage'
 import AdminOrderDetailPage from '@/pages/admin/AdminOrderDetailPage'
 import AdminOrderListPage from '@/pages/admin/AdminOrderListPage'
 import AdminProductFormPage from '@/pages/admin/AdminProductFormPage'
+import AdminProductImportPage from '@/pages/admin/AdminProductImportPage'
 import AdminProductListPage from '@/pages/admin/AdminProductListPage'
 import AdminSportsPage from '@/pages/admin/AdminSportsPage'
 import CheckoutPage from '@/pages/CheckoutPage'
@@ -48,6 +49,7 @@ export const router = createBrowserRouter([
           { index: true, element: <Navigate to={ADMIN_ROUTES.PRODUCTS} replace /> },
           { path: ADMIN_ROUTE_SEGMENTS.PRODUCTS, element: <AdminProductListPage /> },
           { path: ADMIN_ROUTE_SEGMENTS.PRODUCT_NEW, element: <AdminProductFormPage /> },
+          { path: ADMIN_ROUTE_SEGMENTS.PRODUCT_IMPORT, element: <AdminProductImportPage /> },
           { path: ADMIN_ROUTE_SEGMENTS.PRODUCT_EDIT, element: <AdminProductFormPage /> },
           { path: ADMIN_ROUTE_SEGMENTS.BRANDS, element: <AdminBrandsPage /> },
           { path: ADMIN_ROUTE_SEGMENTS.CATEGORIES, element: <AdminCategoriesPage /> },

@@ -6,7 +6,6 @@ import { ProductImage } from '@/components/catalog/ProductImage'
 import { Button } from '@/components/ui/button'
 import { CART_THUMB_ASPECT } from '@/constants/cart'
 import { productDetailPath } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { getLineMax } from '@/lib/cart'
 import { formatPrice } from '@/lib/formatPrice'
 import { cn } from '@/lib/utils'
@@ -19,7 +18,6 @@ interface CartLineItemProps {
 
 export function CartLineItem({ line }: CartLineItemProps) {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
   const updateQuantity = useCartStore((state) => state.updateQuantity)
   const removeItem = useCartStore((state) => state.removeItem)
   const close = useCartStore((state) => state.close)
@@ -78,7 +76,7 @@ export function CartLineItem({ line }: CartLineItemProps) {
             onChange={(next) => updateQuantity(line.variantId, next)}
           />
           <span data-testid="cart-line-total" className="text-sm font-semibold tabular-nums">
-            {formatPrice(line.unitPrice * line.quantity, lang)}
+            {formatPrice(line.unitPrice * line.quantity)}
           </span>
         </div>
         {isAtMax ? (

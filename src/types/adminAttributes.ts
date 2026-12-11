@@ -10,54 +10,33 @@ export interface UpdateBrandPayload {
   slug?: string
 }
 
-export interface CategoryTextInput {
-  name: string
-  slug?: string
-}
-
-export interface CategoryTextPatch {
-  name?: string
-  slug?: string
-}
-
 export interface CreateCategoryPayload {
   /** A top-level category id, or omitted / null for a top-level category. */
   parentId?: string | null
   sortOrder?: number
-  translations: {
-    vi: CategoryTextInput
-    en?: CategoryTextInput
-  }
+  name: string
+  /** Omitted: derived from the name. */
+  slug?: string
 }
 
-/** `translations.en: null` removes English; `parentId: null` makes it top-level. */
+/** At least one field. `parentId: null` makes it top-level. Renaming keeps the slug. */
 export interface UpdateCategoryPayload {
   parentId?: string | null
   sortOrder?: number
-  translations?: {
-    vi?: CategoryTextPatch
-    en?: CategoryTextPatch | null
-  }
-}
-
-export interface SportTextInput {
-  name: string
+  name?: string
   slug?: string
 }
 
 export interface CreateSportPayload {
-  translations: {
-    vi: SportTextInput
-    en?: SportTextInput
-  }
+  name: string
+  /** Omitted: derived from the name. */
+  slug?: string
 }
 
-/** `translations` is required. `en: null` removes English. */
+/** At least one field. Renaming keeps the slug. */
 export interface UpdateSportPayload {
-  translations: {
-    vi?: { name?: string; slug?: string }
-    en?: { name?: string; slug?: string } | null
-  }
+  name?: string
+  slug?: string
 }
 
 export interface CreateColorPayload {
@@ -65,18 +44,12 @@ export interface CreateColorPayload {
   code: string
   /** `#RRGGBB`, omitted or null. */
   hex?: string | null
-  labels: {
-    vi: string
-    en?: string
-  }
+  label: string
 }
 
 /** The code can never change: repeating the current one is harmless, a different one is 422. */
 export interface UpdateColorPayload {
   code?: string
   hex?: string | null
-  labels?: {
-    vi?: string
-    en?: string | null
-  }
+  label?: string
 }

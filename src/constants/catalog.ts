@@ -1,5 +1,4 @@
 export const PRODUCTS_PAGE_SIZE = 12
-export const MAX_API_PAGE_SIZE = 100
 export const SEARCH_DEBOUNCE_MS = 400
 export const SEARCH_MAX_LENGTH = 100
 export const FILTERS_STALE_TIME_MS = 30 * 60 * 1000

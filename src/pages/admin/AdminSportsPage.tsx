@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { AttributeCrudPage } from '@/components/admin/attributes/AttributeCrudPage'
 import type { AttributeColumn } from '@/components/admin/attributes/AttributeTable'
-import { TranslationFields } from '@/components/admin/attributes/TranslationFields'
-import { ATTRIBUTE_FIELD_BY_CODE, EMPTY_CELL } from '@/constants/attributes'
+import { NameField } from '@/components/admin/attributes/NameField'
+import { ATTRIBUTE_FIELD_BY_CODE } from '@/constants/attributes'
 import {
   useAdminSports,
   useCreateAdminSport,
@@ -27,13 +27,8 @@ export default function AdminSportsPage() {
   const columns: AttributeColumn<AdminSport>[] = [
     {
       id: 'name',
-      header: t('admin.attributes.columns.nameVi'),
-      render: (sport) => <span className="font-medium">{sport.translations.vi.name}</span>,
-    },
-    {
-      id: 'nameEn',
-      header: t('admin.attributes.columns.nameEn'),
-      render: (sport) => sport.translations.en?.name ?? EMPTY_CELL,
+      header: t('admin.attributes.columns.name'),
+      render: (sport) => <span className="font-medium">{sport.name}</span>,
     },
     {
       id: 'products',
@@ -71,12 +66,10 @@ export default function AdminSportsPage() {
       error={sports.error}
       onRetry={() => void sports.refetch()}
       getId={(sport) => sport.id}
-      getName={(sport) => sport.translations.vi.name}
+      getName={(sport) => sport.name}
       schema={sportFormSchema}
       toDefaults={sportToFormValues}
-      renderFields={({ form, item }) => (
-        <TranslationFields form={form} idPrefix="sport" isEdit={item !== null} />
-      )}
+      renderFields={({ form }) => <NameField form={form} idPrefix="sport" />}
       save={save}
       remove={(sport) => deleteSport.mutateAsync(sport.id)}
       fieldByCode={ATTRIBUTE_FIELD_BY_CODE.sport}

@@ -4,7 +4,6 @@ import { ProductImage } from '@/components/catalog/ProductImage'
 import { CART_THUMB_ASPECT } from '@/constants/cart'
 import { META_SEPARATOR, TIMES_SEPARATOR } from '@/constants/order'
 import { productDetailPath } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { formatMoney } from '@/lib/formatPrice'
 import { cn } from '@/lib/utils'
 import type { OrderLine } from '@/schemas/order'
@@ -17,7 +16,6 @@ interface OrderLineListProps {
 /** Lines are the snapshot stored with the order; a deleted product (null id) is not linked. */
 export function OrderLineList({ items, currency }: OrderLineListProps) {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
 
   return (
     <ul data-testid="order-lines" className="divide-y divide-border">
@@ -52,10 +50,10 @@ export function OrderLineList({ items, currency }: OrderLineListProps) {
                 <span className="text-muted-foreground">
                   {t('orders.detail.quantity', { count: line.quantity })}
                   {TIMES_SEPARATOR}
-                  {formatMoney(line.unitPrice, currency, lang)}
+                  {formatMoney(line.unitPrice, currency)}
                 </span>
                 <span className="font-semibold tabular-nums">
-                  {formatMoney(line.lineTotal, currency, lang)}
+                  {formatMoney(line.lineTotal, currency)}
                 </span>
               </div>
             </div>

@@ -32,21 +32,6 @@ function isValidImageUrl(value: string): boolean {
 
 const requiredText = z.string().trim().min(1, { message: KEYS.REQUIRED })
 
-const translationSchema = z.object({
-  name: z.string().trim().max(PRODUCT_NAME_MAX_LENGTH, { message: KEYS.NAME_TOO_LONG }),
-  /** Blank means "derive it from the name". */
-  slug: z
-    .string()
-    .trim()
-    .refine(
-      (value) =>
-        value === '' ||
-        (value.length <= PRODUCT_SLUG_MAX_LENGTH && PRODUCT_SLUG_PATTERN.test(value)),
-      { message: KEYS.SLUG_INVALID },
-    ),
-  description: z.string().max(PRODUCT_DESCRIPTION_MAX_LENGTH, { message: KEYS.DESCRIPTION_TOO_LONG }),
-})
-
 const variantSchema = z.object({
   sku: requiredText.max(PRODUCT_SKU_MAX_LENGTH, { message: KEYS.SKU_TOO_LONG }),
   size: requiredText.max(PRODUCT_SIZE_MAX_LENGTH, { message: KEYS.SIZE_TOO_LONG }),
@@ -80,17 +65,26 @@ export const productFormSchema = z
     brand: requiredText,
     category: requiredText,
     sports: z.array(z.string()),
-    hasEnglish: z.boolean(),
-    translations: z.object({ vi: translationSchema, en: translationSchema }),
+    name: z.string().trim().max(PRODUCT_NAME_MAX_LENGTH, { message: KEYS.NAME_TOO_LONG }),
+    /** Blank means "derive it from the name". */
+    slug: z
+      .string()
+      .trim()
+      .refine(
+        (value) =>
+          value === '' ||
+          (value.length <= PRODUCT_SLUG_MAX_LENGTH && PRODUCT_SLUG_PATTERN.test(value)),
+        { message: KEYS.SLUG_INVALID },
+      ),
+    description: z
+      .string()
+      .max(PRODUCT_DESCRIPTION_MAX_LENGTH, { message: KEYS.DESCRIPTION_TOO_LONG }),
     variants: z.array(variantSchema),
     images: z.array(imageSchema),
   })
   .superRefine((values, context) => {
-    if (values.translations.vi.name === '') {
-      context.addIssue({ code: 'custom', path: ['translations', 'vi', 'name'], message: KEYS.REQUIRED })
-    }
-    if (values.hasEnglish && values.translations.en.name === '') {
-      context.addIssue({ code: 'custom', path: ['translations', 'en', 'name'], message: KEYS.REQUIRED })
+    if (values.name === '') {
+      context.addIssue({ code: 'custom', path: ['name'], message: KEYS.REQUIRED })
     }
 
     if (values.variants.length > PRODUCT_MAX_VARIANTS) {
@@ -150,4 +144,3 @@ export const productFormSchema = z
 export type ProductFormValues = z.infer<typeof productFormSchema>
 export type ProductFormVariant = ProductFormValues['variants'][number]
 export type ProductFormImage = ProductFormValues['images'][number]
-export type ProductFormTranslation = ProductFormValues['translations']['vi']

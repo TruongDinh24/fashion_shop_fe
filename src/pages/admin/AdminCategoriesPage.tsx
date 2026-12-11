@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AttributeCrudPage } from '@/components/admin/attributes/AttributeCrudPage'
 import type { AttributeColumn } from '@/components/admin/attributes/AttributeTable'
 import { CategoryFields } from '@/components/admin/attributes/CategoryFields'
-import { ATTRIBUTE_FIELD_BY_CODE, EMPTY_CELL } from '@/constants/attributes'
+import { ATTRIBUTE_FIELD_BY_CODE } from '@/constants/attributes'
 import {
   useAdminCategories,
   useCreateAdminCategory,
@@ -34,20 +34,15 @@ export default function AdminCategoriesPage() {
   const columns: AttributeColumn<AdminCategory>[] = [
     {
       id: 'name',
-      header: t('admin.attributes.columns.nameVi'),
+      header: t('admin.attributes.columns.name'),
       render: (category) => (
         <span
           className={category.parentId === null ? 'font-medium' : 'pl-6 text-muted-foreground'}
           data-testid={`category-name-${category.id}`}
         >
-          {category.translations.vi.name}
+          {category.name}
         </span>
       ),
-    },
-    {
-      id: 'nameEn',
-      header: t('admin.attributes.columns.nameEn'),
-      render: (category) => category.translations.en?.name ?? EMPTY_CELL,
     },
     {
       id: 'sortOrder',
@@ -95,7 +90,7 @@ export default function AdminCategoriesPage() {
       error={categories.error}
       onRetry={() => void categories.refetch()}
       getId={(category) => category.id}
-      getName={(category) => category.translations.vi.name}
+      getName={(category) => category.name}
       schema={categoryFormSchema}
       toDefaults={categoryToFormValues}
       renderFields={({ form, item, items }) => (

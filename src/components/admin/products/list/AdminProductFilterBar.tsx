@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { SearchBox } from '@/components/catalog/SearchBox'
 import { Button } from '@/components/ui/button'
 import { ADMIN_PRODUCT_STATUSES, type AdminProductStatus } from '@/constants/admin'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { brandOptions, categoryOptions, statusOptions } from '@/lib/adminProductOptions'
 import type { AdminCatalogOptions } from '@/schemas/admin/options'
 import type { AdminProductFilterPatch, AdminProductFilters } from '@/types/adminProductFilters'
@@ -34,10 +33,9 @@ export function AdminProductFilterBar({
   onClear,
 }: AdminProductFilterBarProps) {
   const { t } = useTranslation()
-  const language = useCurrentLanguage()
   const statuses = useMemo(() => statusOptions(t), [t])
   const brands = useMemo(() => brandOptions(options), [options])
-  const categories = useMemo(() => categoryOptions(options, language), [options, language])
+  const categories = useMemo(() => categoryOptions(options), [options])
 
   return (
     <div data-testid="admin-product-filters" className="flex flex-col gap-3">

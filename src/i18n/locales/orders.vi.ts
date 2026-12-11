@@ -1,4 +1,4 @@
-/** Checkout and order-history texts (Vietnamese). Spread into `vi`; `orders.en.ts` mirrors it. */
+/** Checkout and order-history texts (Vietnamese). Spread into `vi`. */
 export const ordersVi = {
   checkout: {
     title: 'Đặt hàng',

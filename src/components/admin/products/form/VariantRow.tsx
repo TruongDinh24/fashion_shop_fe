@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SIZE_DATALIST_ID } from '@/constants/adminProductForm'
 import { useProductFormMessage } from '@/hooks/admin/useProductFormMessage'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import type { OptionColor } from '@/schemas/admin/options'
 import type { ProductFormValues } from '@/schemas/admin/productForm'
 import { NativeSelect } from './NativeSelect'
@@ -20,7 +19,6 @@ interface VariantRowProps {
 export function VariantRow({ index, colors, onRemove }: VariantRowProps) {
   const { t } = useTranslation()
   const message = useProductFormMessage()
-  const language = useCurrentLanguage()
   const {
     register,
     control,
@@ -70,7 +68,7 @@ export function VariantRow({ index, colors, onRemove }: VariantRowProps) {
             <option value="">{t('admin.products.form.placeholders.select')}</option>
             {colors.map((color) => (
               <option key={color.code} value={color.code}>
-                {color.labels[language] ?? color.labels.vi}
+                {color.label}
               </option>
             ))}
           </NativeSelect>

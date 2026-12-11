@@ -1,11 +1,12 @@
 import { z } from 'zod'
-import { localizedTranslationsSchema, timestampSchema } from './common'
+import { timestampSchema } from './common'
 
 export const adminCategorySchema = z.object({
   id: z.string(),
   parentId: z.string().nullable(),
+  name: z.string(),
+  slug: z.string(),
   sortOrder: z.number().int(),
-  translations: localizedTranslationsSchema,
   productCount: z.number().int(),
   childCount: z.number().int(),
   createdAt: timestampSchema,

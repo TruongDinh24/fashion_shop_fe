@@ -3,7 +3,6 @@ import { ProductImage } from '@/components/catalog/ProductImage'
 import { Button } from '@/components/ui/button'
 import { MAX_ORDER_LINES } from '@/constants/cart'
 import { CHECKOUT_THUMB_ASPECT } from '@/constants/checkout'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { formatPrice } from '@/lib/formatPrice'
 import { cn } from '@/lib/utils'
 import type { CartLine } from '@/schemas/cart'
@@ -21,7 +20,6 @@ interface CheckoutSummaryProps {
  */
 export function CheckoutSummary({ lines, subtotal, isPending, onEditCart }: CheckoutSummaryProps) {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
   const tooManyLines = lines.length > MAX_ORDER_LINES
 
   return (
@@ -63,7 +61,7 @@ export function CheckoutSummary({ lines, subtotal, isPending, onEditCart }: Chec
               <div className="mt-auto flex items-center justify-between gap-2 text-xs">
                 <span>{t('checkout.lineQuantity', { count: line.quantity })}</span>
                 <span className="font-semibold tabular-nums">
-                  {formatPrice(line.unitPrice * line.quantity, lang)}
+                  {formatPrice(line.unitPrice * line.quantity)}
                 </span>
               </div>
             </div>
@@ -76,7 +74,7 @@ export function CheckoutSummary({ lines, subtotal, isPending, onEditCart }: Chec
           {t('checkout.subtotal')}
         </span>
         <span data-testid="checkout-subtotal" className="text-xl font-bold tabular-nums">
-          {formatPrice(subtotal, lang)}
+          {formatPrice(subtotal)}
         </span>
       </div>
       <p className="text-xs text-muted-foreground">{t('checkout.totalsNote')}</p>

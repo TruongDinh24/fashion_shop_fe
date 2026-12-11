@@ -32,12 +32,6 @@ export const adminProductListSchema = z.object({
   pagination: paginationSchema,
 })
 
-const adminTranslationSchema = z.object({
-  name: z.string(),
-  slug: z.string(),
-  description: z.string(),
-})
-
 export const adminVariantSchema = z.object({
   id: z.string(),
   sku: z.string(),
@@ -62,14 +56,13 @@ export const adminProductDetailSchema = z.object({
   id: z.string(),
   status: statusSchema,
   gender: genderSchema,
+  name: z.string(),
+  slug: z.string(),
+  description: z.string(),
   currency: z.string(),
   basePrice: z.number(),
   brand: namedRefSchema,
   category: namedRefSchema,
-  translations: z.object({
-    vi: adminTranslationSchema,
-    en: adminTranslationSchema.nullable(),
-  }),
   sports: z.array(namedRefSchema),
   variants: z.array(adminVariantSchema),
   images: z.array(adminImageSchema),

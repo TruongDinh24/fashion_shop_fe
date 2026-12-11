@@ -1,5 +1,4 @@
 import { NO_PARENT_VALUE } from '@/constants/attributes'
-import type { LocalizedText, LocalizedTranslations } from '@/schemas/admin/common'
 import type { AdminBrand } from '@/schemas/admin/brand'
 import type { AdminCategory } from '@/schemas/admin/category'
 import type { AdminColor } from '@/schemas/admin/color'
@@ -9,7 +8,6 @@ import type {
   CategoryFormValues,
   ColorFormValues,
   SportFormValues,
-  TranslationFormValues,
 } from '@/schemas/admin/attributeForms'
 import type {
   CreateBrandPayload,
@@ -28,76 +26,8 @@ import type {
  * and the server rejects an empty PATCH, so every update builder returns null when nothing changed.
  */
 
-interface TextInput {
-  name: string
-}
-
-interface TranslationsPatch {
-  vi?: TextInput
-  en?: TextInput | null
-}
-
-interface TextValues {
-  name: string
-}
-
-const EMPTY_TEXT: TextValues = { name: '' }
-
 function isEmptyObject(value: object): boolean {
   return Object.keys(value).length === 0
-}
-
-function toTextInput(values: TextValues): TextInput {
-  return { name: values.name }
-}
-
-function diffText(next: TextValues, prev: LocalizedText): TextInput | null {
-  return next.name !== prev.name ? { name: next.name } : null
-}
-
-function toTextValues(text: LocalizedText | null): TextValues {
-  return text === null ? EMPTY_TEXT : { name: text.name }
-}
-
-function toTranslationValues(translations: LocalizedTranslations | null): TranslationFormValues {
-  return {
-    vi: toTextValues(translations?.vi ?? null),
-    en: toTextValues(translations?.en ?? null),
-  }
-}
-
-function buildTranslationsCreate(values: TranslationFormValues): {
-  vi: TextInput
-  en?: TextInput
-} {
-  const vi = toTextInput(values.vi)
-  return values.en.name === '' ? { vi } : { vi, en: toTextInput(values.en) }
-}
-
-function buildEnglishPatch(
-  next: TextValues,
-  prev: LocalizedText | null,
-): TextInput | null | undefined {
-  if (next.name === '') {
-    return prev === null ? undefined : null
-  }
-  if (prev === null) {
-    return toTextInput(next)
-  }
-  return diffText(next, prev) ?? undefined
-}
-
-function buildTranslationsPatch(
-  next: TranslationFormValues,
-  prev: LocalizedTranslations,
-): TranslationsPatch | null {
-  const vi = diffText(next.vi, prev.vi)
-  const en = buildEnglishPatch(next.en, prev.en)
-  const patch: TranslationsPatch = {
-    ...(vi !== null ? { vi } : {}),
-    ...(en !== undefined ? { en } : {}),
-  }
-  return isEmptyObject(patch) ? null : patch
 }
 
 /* Brands */
@@ -123,7 +53,7 @@ export function categoryToFormValues(category: AdminCategory | null): CategoryFo
   return {
     parentId: category?.parentId ?? NO_PARENT_VALUE,
     sortOrder: category === null ? '' : String(category.sortOrder),
-    translations: toTranslationValues(category?.translations ?? null),
+    name: category?.name ?? '',
   }
 }
 
@@ -136,7 +66,7 @@ export function buildCreateCategoryPayload(values: CategoryFormValues): CreateCa
   return {
     ...(parentId !== null ? { parentId } : {}),
     ...(values.sortOrder !== '' ? { sortOrder: Number(values.sortOrder) } : {}),
-    translations: buildTranslationsCreate(values.translations),
+    name: values.name,
   }
 }
 
@@ -146,11 +76,10 @@ export function buildUpdateCategoryPayload(
 ): UpdateCategoryPayload | null {
   const parentId = toParentId(values.parentId)
   const sortOrder = values.sortOrder === '' ? category.sortOrder : Number(values.sortOrder)
-  const translations = buildTranslationsPatch(values.translations, category.translations)
   const patch: UpdateCategoryPayload = {
     ...(parentId !== category.parentId ? { parentId } : {}),
     ...(sortOrder !== category.sortOrder ? { sortOrder } : {}),
-    ...(translations !== null ? { translations } : {}),
+    ...(values.name !== category.name ? { name: values.name } : {}),
   }
   return isEmptyObject(patch) ? null : patch
 }
@@ -158,19 +87,18 @@ export function buildUpdateCategoryPayload(
 /* Sports */
 
 export function sportToFormValues(sport: AdminSport | null): SportFormValues {
-  return { translations: toTranslationValues(sport?.translations ?? null) }
+  return { name: sport?.name ?? '' }
 }
 
 export function buildCreateSportPayload(values: SportFormValues): CreateSportPayload {
-  return { translations: buildTranslationsCreate(values.translations) }
+  return { name: values.name }
 }
 
 export function buildUpdateSportPayload(
   values: SportFormValues,
   sport: AdminSport,
 ): UpdateSportPayload | null {
-  const translations = buildTranslationsPatch(values.translations, sport.translations)
-  return translations === null ? null : { translations }
+  return values.name !== sport.name ? { name: values.name } : null
 }
 
 /* Colors */
@@ -179,7 +107,7 @@ export function colorToFormValues(color: AdminColor | null): ColorFormValues {
   return {
     code: color?.code ?? '',
     hex: color?.hex ?? '',
-    labels: { vi: color?.labels.vi ?? '', en: color?.labels.en ?? '' },
+    label: color?.label ?? '',
   }
 }
 
@@ -192,20 +120,7 @@ export function buildCreateColorPayload(values: ColorFormValues): CreateColorPay
   return {
     code: values.code,
     ...(values.hex !== '' ? { hex: normalizeHex(values.hex) } : {}),
-    labels: values.labels.en === '' ? { vi: values.labels.vi } : { ...values.labels },
-  }
-}
-
-function buildColorLabelsPatch(
-  next: ColorFormValues['labels'],
-  prev: AdminColor['labels'],
-): NonNullable<UpdateColorPayload['labels']> {
-  const removeEnglish = next.en === '' && prev.en !== null
-  const changeEnglish = next.en !== '' && next.en !== prev.en
-  return {
-    ...(next.vi !== prev.vi ? { vi: next.vi } : {}),
-    ...(removeEnglish ? { en: null } : {}),
-    ...(changeEnglish ? { en: next.en } : {}),
+    label: values.label,
   }
 }
 
@@ -215,10 +130,9 @@ export function buildUpdateColorPayload(
   color: AdminColor,
 ): UpdateColorPayload | null {
   const nextHex = values.hex === '' ? null : normalizeHex(values.hex)
-  const labels = buildColorLabelsPatch(values.labels, color.labels)
   const patch: UpdateColorPayload = {
     ...(nextHex !== color.hex ? { hex: nextHex } : {}),
-    ...(!isEmptyObject(labels) ? { labels } : {}),
+    ...(values.label !== color.label ? { label: values.label } : {}),
   }
   return isEmptyObject(patch) ? null : patch
 }

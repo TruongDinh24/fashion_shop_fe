@@ -9,8 +9,6 @@ import {
 } from '@/constants/admin'
 import { PRODUCT_GENDER_LABEL_KEYS, PRODUCT_STATUS_LABEL_KEYS } from '@/constants/adminProductForm'
 import { useProductFormMessage } from '@/hooks/admin/useProductFormMessage'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
-import { localizedName } from '@/lib/adminProductOptions'
 import type { AdminCatalogOptions } from '@/schemas/admin/options'
 import type { ProductFormValues } from '@/schemas/admin/productForm'
 import { FormSection } from './FormSection'
@@ -23,7 +21,6 @@ interface GeneralSectionProps {
 export function GeneralSection({ options }: GeneralSectionProps) {
   const { t } = useTranslation()
   const message = useProductFormMessage()
-  const language = useCurrentLanguage()
   const {
     register,
     control,
@@ -105,14 +102,12 @@ export function GeneralSection({ options }: GeneralSectionProps) {
           >
             <option value="">{t('admin.products.form.placeholders.select')}</option>
             {options.categories.map((parent) => (
-              <optgroup key={parent.id} label={localizedName(parent.translations, language)}>
-                <option value={parent.translations.vi.slug}>
-                  {localizedName(parent.translations, language)}
-                </option>
+              <optgroup key={parent.id} label={parent.name}>
+                <option value={parent.slug}>{parent.name}</option>
                 {parent.children.map((child) => (
-                  <option key={child.id} value={child.translations.vi.slug}>
+                  <option key={child.id} value={child.slug}>
                     {CATEGORY_CHILD_PREFIX}
-                    {localizedName(child.translations, language)}
+                    {child.name}
                   </option>
                 ))}
               </optgroup>
@@ -132,7 +127,7 @@ export function GeneralSection({ options }: GeneralSectionProps) {
           render={({ field }) => (
             <div className="flex flex-wrap gap-2">
               {options.sports.map((sport) => {
-                const slug = sport.translations.vi.slug
+                const slug = sport.slug
                 const checked = field.value.includes(slug)
                 return (
                   <label
@@ -151,7 +146,7 @@ export function GeneralSection({ options }: GeneralSectionProps) {
                         )
                       }
                     />
-                    {localizedName(sport.translations, language)}
+                    {sport.name}
                   </label>
                 )
               })}

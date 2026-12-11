@@ -5,7 +5,6 @@ import { ProductImage } from '@/components/catalog/ProductImage'
 import { OrderStatusBadge } from '@/components/orders/OrderStatusBadge'
 import { CART_THUMB_ASPECT } from '@/constants/cart'
 import { orderDetailPath } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { formatDateTime } from '@/lib/formatDate'
 import { formatMoney } from '@/lib/formatPrice'
 import { cn } from '@/lib/utils'
@@ -17,7 +16,6 @@ interface OrderListItemProps {
 
 export function OrderListItem({ order }: OrderListItemProps) {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
 
   return (
     <li>
@@ -38,7 +36,7 @@ export function OrderListItem({ order }: OrderListItemProps) {
             <OrderStatusBadge status={order.status} />
           </div>
           <p className="text-xs text-muted-foreground">
-            {t('orders.list.placedAt', { date: formatDateTime(order.createdAt, lang) })}
+            {t('orders.list.placedAt', { date: formatDateTime(order.createdAt) })}
           </p>
           <p className="text-xs text-muted-foreground">
             {t('orders.list.itemCount', { count: order.itemCount })}
@@ -49,7 +47,7 @@ export function OrderListItem({ order }: OrderListItemProps) {
             {t('orders.list.total')}
           </span>
           <span className="font-bold tabular-nums">
-            {formatMoney(order.total, order.currency, lang)}
+            {formatMoney(order.total, order.currency)}
           </span>
         </div>
         <ChevronRight aria-hidden className="hidden size-5 shrink-0 sm:block" />

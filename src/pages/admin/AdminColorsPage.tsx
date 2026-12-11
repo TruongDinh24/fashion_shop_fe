@@ -40,14 +40,9 @@ export default function AdminColorsPage() {
       ),
     },
     {
-      id: 'labelVi',
-      header: t('admin.attributes.columns.nameVi'),
-      render: (color) => <span className="font-medium">{color.labels.vi}</span>,
-    },
-    {
-      id: 'labelEn',
-      header: t('admin.attributes.columns.nameEn'),
-      render: (color) => color.labels.en ?? EMPTY_CELL,
+      id: 'label',
+      header: t('admin.attributes.columns.name'),
+      render: (color) => <span className="font-medium">{color.label}</span>,
     },
     {
       id: 'hex',
@@ -90,7 +85,7 @@ export default function AdminColorsPage() {
       error={colors.error}
       onRetry={() => void colors.refetch()}
       getId={(color) => color.code}
-      getName={(color) => color.labels.vi}
+      getName={(color) => color.label}
       schema={colorFormSchema}
       toDefaults={colorToFormValues}
       renderFields={({ form, item }) => <ColorFields form={form} isEdit={item !== null} />}

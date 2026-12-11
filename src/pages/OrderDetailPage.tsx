@@ -10,7 +10,6 @@ import { OrderStatusStepper } from '@/components/orders/OrderStatusStepper'
 import { OrderTotals } from '@/components/orders/OrderTotals'
 import { JUST_PLACED_STATE_KEY } from '@/constants/order'
 import { ORDER_CODE_ROUTE_PARAM, ROUTES } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { isValidOrderCode, useMyOrder } from '@/hooks/useMyOrder'
 import { formatDateTime } from '@/lib/formatDate'
 import { isOrderNotFound } from '@/lib/orderErrors'
@@ -33,7 +32,6 @@ function BackLink() {
 
 export default function OrderDetailPage() {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
   const navigate = useNavigate()
   const location = useLocation()
   const code = useParams()[ORDER_CODE_ROUTE_PARAM] ?? ''
@@ -101,7 +99,7 @@ export default function OrderDetailPage() {
             {t('orders.detail.title', { code: order.code })}
           </h1>
           <p className="text-sm text-muted-foreground">
-            {t('orders.detail.placedAt', { date: formatDateTime(order.createdAt, lang) })}
+            {t('orders.detail.placedAt', { date: formatDateTime(order.createdAt) })}
           </p>
         </div>
         <OrderStatusBadge status={order.status} />

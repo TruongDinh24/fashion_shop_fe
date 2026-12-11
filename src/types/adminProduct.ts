@@ -4,7 +4,7 @@ import type { Language } from '@/constants/i18n'
 /** Query of `GET /admin/products`. Empty / undefined values are not sent. */
 export interface ListAdminProductsParams {
   status?: AdminProductStatus
-  /** Matches any language's name or a slug, accent-insensitive. */
+  /** Matches a product name or a slug, accent-insensitive. */
   q?: string
   /** Brand slug. */
   brand?: string
@@ -14,19 +14,6 @@ export interface ListAdminProductsParams {
   page?: number
   limit?: number
   sort?: AdminProductSort
-}
-
-export interface ProductTranslationInput {
-  name: string
-  /** Omitted: generated from the name. */
-  slug?: string
-  description?: string
-}
-
-export interface ProductTranslationPatch {
-  name?: string
-  slug?: string
-  description?: string
 }
 
 export interface ProductVariantInput {
@@ -47,18 +34,18 @@ export interface ProductImageInput {
 }
 
 export interface CreateProductPayload {
+  name: string
+  /** Omitted: generated from the name. */
+  slug?: string
+  description?: string
   gender: AdminProductGender
   status?: AdminProductStatus
   basePrice: number
   /** Brand slug. */
   brand: string
-  /** Vietnamese category slug. */
+  /** Category slug. */
   category: string
-  translations: {
-    vi: ProductTranslationInput
-    en?: ProductTranslationInput
-  }
-  /** Vietnamese sport slugs. */
+  /** Sport slugs. */
   sports?: string[]
   variants?: ProductVariantInput[]
   images?: ProductImageInput[]
@@ -67,18 +54,16 @@ export interface CreateProductPayload {
 /**
  * Any subset of the create fields, at least one. `sports`, `variants` and `images` REPLACE the
  * whole collection when present: send the complete desired list, or omit the key.
- * `translations.en: null` removes the English text.
  */
 export interface UpdateProductPayload {
+  name?: string
+  slug?: string
+  description?: string
   gender?: AdminProductGender
   status?: AdminProductStatus
   basePrice?: number
   brand?: string
   category?: string
-  translations?: {
-    vi?: ProductTranslationPatch
-    en?: ProductTranslationPatch | null
-  }
   sports?: string[]
   variants?: ProductVariantInput[]
   images?: ProductImageInput[]

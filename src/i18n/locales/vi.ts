@@ -1,15 +1,11 @@
 import { adminOrdersVi } from './adminOrders.vi'
+import { adminProductImportVi } from './adminProductImport.vi'
 import { ordersVi } from './orders.vi'
 
 export const vi = {
   ...ordersVi,
   common: {
     appName: 'Bứt Phá',
-    language: 'Ngôn ngữ',
-    languageNames: {
-      vi: 'Tiếng Việt',
-      en: 'English',
-    },
     nav: {
       login: 'Đăng nhập',
       register: 'Đăng ký',
@@ -18,6 +14,23 @@ export const vi = {
       logout: 'Đăng xuất',
       home: 'Trang chủ',
       myOrders: 'Đơn hàng của tôi',
+    },
+  },
+  home: {
+    hero: {
+      title: 'Bứt phá giới hạn của bạn',
+      description:
+        'Giày, áo và phụ kiện thể thao cho mọi môn. Chọn đồ phù hợp và tập luyện hết mình.',
+      cta: 'Mua ngay',
+    },
+    sportStrip: {
+      label: 'Chọn theo môn thể thao',
+      all: 'Tất cả',
+    },
+    footer: {
+      tagline: 'Đồ thể thao cho người chơi nghiêm túc.',
+      links: 'Liên kết',
+      copyright: '© {{year}} Bứt Phá. Bảo lưu mọi quyền.',
     },
   },
   catalog: {
@@ -99,7 +112,6 @@ export const vi = {
       unavailable: 'Phiên bản này đã hết hàng',
       description: 'Mô tả',
       sports: 'Phù hợp với',
-      switchingLanguage: 'Đang chuyển ngôn ngữ...',
       backToList: 'Quay lại danh sách',
       addToCart: 'Thêm vào giỏ',
       selectVariantFirst: 'Chọn màu và kích cỡ để thêm vào giỏ',
@@ -208,6 +220,7 @@ export const vi = {
       errorDetailsCopied: 'Đã sao chép chi tiết lỗi.',
     },
     products: {
+      import: adminProductImportVi,
       list: {
         create: 'Thêm sản phẩm',
         resultCount_one: '{{count}} sản phẩm',
@@ -288,7 +301,7 @@ export const vi = {
         uploadsPending: 'Hãy chờ ảnh tải xong hoặc xóa ảnh lỗi trước khi lưu.',
         sections: {
           general: 'Thông tin chung',
-          translations: 'Nội dung theo ngôn ngữ',
+          content: 'Tên và mô tả',
           variants: 'Biến thể (kích cỡ, màu sắc)',
         },
         fields: {
@@ -322,16 +335,6 @@ export const vi = {
           draft: 'Nháp',
           active: 'Đang bán',
           archived: 'Lưu trữ',
-        },
-        languages: {
-          vi: 'Tiếng Việt',
-          en: 'English',
-        },
-        translations: {
-          addEnglish: 'Thêm bản tiếng Anh',
-          removeEnglish: 'Xóa bản tiếng Anh',
-          englishEmpty: 'Sản phẩm chưa có nội dung tiếng Anh.',
-          tabHasErrors: 'Có lỗi trong tab này',
         },
         variants: {
           add: 'Thêm biến thể',
@@ -398,8 +401,6 @@ export const vi = {
     attributes: {
       columns: {
         name: 'Tên',
-        nameVi: 'Tên (VI)',
-        nameEn: 'Tên (EN)',
         sortOrder: 'Thứ tự',
         products: 'Sản phẩm',
         children: 'Danh mục con',
@@ -409,8 +410,6 @@ export const vi = {
       },
       fields: {
         name: 'Tên',
-        viName: 'Tên (tiếng Việt)',
-        enName: 'Tên (tiếng Anh)',
         parent: 'Danh mục cha',
         parentNone: 'Không có (cấp cao nhất)',
         parentLockedHint:
@@ -422,13 +421,10 @@ export const vi = {
         hex: 'Mã màu hex',
         hexPicker: 'Chọn màu',
         hexHint: 'Định dạng #RRGGBB. Để trống nếu không có.',
-        labelVi: 'Tên màu (tiếng Việt)',
-        labelEn: 'Tên màu (tiếng Anh)',
+        label: 'Tên màu',
       },
       shared: {
         loadErrorTitle: 'Không tải được dữ liệu',
-        enOptionalHint: 'Không bắt buộc.',
-        enRemoveHint: 'Xóa nội dung tiếng Anh để gỡ bản dịch.',
         usage: {
           products: 'Sản phẩm',
           children: 'Danh mục con',

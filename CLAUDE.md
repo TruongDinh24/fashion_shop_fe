@@ -3,7 +3,7 @@
 ## Project
 
 E-commerce storefront selling **sportswear / athletic fashion**, brand name "Bứt Phá".
-UI language: Vietnamese (default) and English. Stack: Vite, React, TypeScript, Tailwind v4, shadcn/ui, react-router, zustand, react-query, i18next.
+UI language: Vietnamese only (no language switcher; API `lang` is always `vi`). Stack: Vite, React, TypeScript, Tailwind v4, shadcn/ui, react-router, zustand, react-query, i18next.
 Visual direction: high-contrast black/white, orange accent, bold uppercase condensed headings. Not luxury/editorial.
 Auth uses email + password (no username). API is mocked in `src/services/authApi.ts` until the real backend exists.
 

@@ -8,7 +8,6 @@ import { SizeSelector } from '@/components/catalog/detail/SizeSelector'
 import { PriceDisplay } from '@/components/catalog/PriceDisplay'
 import { LOW_STOCK_THRESHOLD, VARIANTS_SELECTABLE } from '@/constants/catalog'
 import { ROUTES } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { buildProductsPath } from '@/lib/catalogQuery'
 import { formatPrice } from '@/lib/formatPrice'
 import { genderLabel } from '@/lib/enumLabels'
@@ -34,7 +33,6 @@ export function ProductDetailView({
   onSizeSelect,
 }: ProductDetailViewProps) {
   const { t } = useTranslation()
-  const lang = useCurrentLanguage()
 
   // Listing only: with no pick, sizes span all colors, the price is a range and no variant is shown.
   const colorCode = VARIANTS_SELECTABLE ? pickedColorCode : null
@@ -76,7 +74,7 @@ export function ProductDetailView({
           </h1>
           {selectedVariant ? (
             <span data-testid="product-price" className="text-2xl font-semibold tabular-nums">
-              {formatPrice(selectedVariant.price, lang)}
+              {formatPrice(selectedVariant.price)}
             </span>
           ) : (
             <PriceDisplay min={product.priceMin} max={product.priceMax} className="text-2xl" />

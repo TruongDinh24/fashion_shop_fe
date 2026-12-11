@@ -10,7 +10,7 @@ import {
   type HttpMethod,
 } from '@/constants/api'
 import { AUTH_DIALOG_MODES, AUTH_DIALOG_PARAM } from '@/constants/auth'
-import type { Language } from '@/constants/i18n'
+import { DEFAULT_LANGUAGE } from '@/constants/i18n'
 import { ROUTES } from '@/constants/routes'
 import { useAuthStore } from '@/stores/authStore'
 
@@ -56,8 +56,8 @@ export interface ApiRequestOptions {
   formData?: FormData
   /** Attach the Bearer token; a missing or rejected token ends the session. */
   auth?: boolean
-  /** Adds the `lang` query param. Only endpoints that accept it should pass this. */
-  lang?: Language
+  /** Adds the `lang` query param (always the default language). Only endpoints that accept it should set this. */
+  localized?: boolean
   signal?: AbortSignal
 }
 
@@ -76,10 +76,10 @@ const successEnvelopeSchema = z.object({
   data: z.unknown(),
 })
 
-function buildUrl(path: string, query: QueryParams, lang?: Language): string {
+function buildUrl(path: string, query: QueryParams, localized?: boolean): string {
   const params = new URLSearchParams()
-  if (lang) {
-    params.set('lang', lang)
+  if (localized) {
+    params.set('lang', DEFAULT_LANGUAGE)
   }
   for (const [key, value] of Object.entries(query)) {
     if (value !== null && value !== undefined && value !== '') {
@@ -159,7 +159,7 @@ async function send(
   let response: Response
   try {
     response = await fetch(
-      buildUrl(path, options.query ?? {}, options.lang),
+      buildUrl(path, options.query ?? {}, options.localized),
       buildInit(method, options),
     )
   } catch (error: unknown) {
@@ -235,12 +235,25 @@ export async function apiRequestNoContent(
   }
 }
 
+/** For endpoints answering with a binary file (xlsx template). Failures are still JSON envelopes. */
+export async function apiRequestBlob(
+  method: HttpMethod,
+  path: string,
+  options: ApiRequestOptions = {},
+): Promise<Blob> {
+  const response = await send(method, path, options)
+  if (response.ok) {
+    return response.blob()
+  }
+  const failure = failureFrom(await readJson(response), response.status)
+  throw failure ?? new ApiError(toKnownCode('', response.status), response.status, 'Unexpected API response')
+}
+
 export function apiGet<TSchema extends z.ZodType>(
   path: string,
   schema: TSchema,
-  lang: Language,
   query: QueryParams = {},
   signal?: AbortSignal,
 ): Promise<z.infer<TSchema>> {
-  return apiRequest(HTTP_METHODS.GET, path, schema, { query, lang, signal })
+  return apiRequest(HTTP_METHODS.GET, path, schema, { query, localized: true, signal })
 }

@@ -12,13 +12,11 @@ import { Pagination } from '@/components/catalog/Pagination'
 import { StateMessage } from '@/components/catalog/StateMessage'
 import { useAdminOrderFilters } from '@/hooks/admin/useAdminOrderFilters'
 import { useAdminOrders } from '@/hooks/admin/useAdminOrders'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { isDateRangeInvalid, lastPageOf, toAdminOrderApiParams } from '@/lib/adminOrderQuery'
 import { cn } from '@/lib/utils'
 
 export default function AdminOrderListPage() {
   const { t } = useTranslation()
-  const language = useCurrentLanguage()
   const { filters, updateFilters, clearFilters, searchResetSignal, activeCount } =
     useAdminOrderFilters()
   const rangeInvalid = isDateRangeInvalid(filters)
@@ -93,7 +91,7 @@ export default function AdminOrderListPage() {
       )
     }
 
-    const view = { items, language }
+    const view = { items }
     return (
       <div className="flex flex-col gap-8">
         <div className={cn('transition-opacity', orders.isPlaceholderData && 'opacity-60')}>

@@ -9,8 +9,7 @@ interface Selection {
 }
 
 /**
- * Selected color/size live above the detail view. Color codes and sizes are language-independent,
- * so the selection survives a language switch (the view unmounts while the new language loads).
+ * Selected color/size live above the detail view.
  * A selection only applies to the product it was made on, and is re-validated against the current
  * variants: a color that vanished falls back to the default, a size that is no longer in stock
  * for the color is cleared.

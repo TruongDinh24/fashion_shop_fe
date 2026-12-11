@@ -142,7 +142,7 @@ function pickImageUrl(product: ProductDetail, variant: ProductVariant): string |
 
 /**
  * Snapshot of the variant at add time. Known limitations until a cart API exists:
- * - price, stock and name are not refreshed afterwards (name stays in the language used when adding);
+ * - price, stock and name are not refreshed afterwards;
  * - the subtotal sums `unitPrice` as-is, assuming a single currency (VND) across all lines.
  */
 export function buildCartLine(

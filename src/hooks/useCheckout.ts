@@ -8,7 +8,6 @@ import { CHECKOUT_SERVER_FIELDS, SERVER_ERROR_TYPE } from '@/constants/checkout'
 import { JUST_PLACED_STATE_KEY, ORDER_ERROR_KEYS } from '@/constants/order'
 import { ORDER_QUERY_KEYS } from '@/constants/query'
 import { orderDetailPath } from '@/constants/routes'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { ApiError } from '@/lib/apiClient'
 import { toOrderItems } from '@/lib/cart'
 import {
@@ -54,7 +53,6 @@ function buildPayload(values: CheckoutFormValues): Omit<PlaceOrderPayload, 'clie
 }
 
 export function useCheckout(setError: UseFormSetError<CheckoutFormInput>): UseCheckoutResult {
-  const lang = useCurrentLanguage()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [feedback, setFeedback] = useState<CheckoutFeedback | null>(null)
@@ -137,7 +135,7 @@ export function useCheckout(setError: UseFormSetError<CheckoutFormInput>): UseCh
   )
 
   const mutation = useMutation<OrderDetail, Error, PlaceOrderPayload>({
-    mutationFn: (payload) => placeOrder(payload, lang),
+    mutationFn: (payload) => placeOrder(payload),
     onSuccess: handleSuccess,
     onError: handleError,
     onSettled: () => {
@@ -156,9 +154,6 @@ export function useCheckout(setError: UseFormSetError<CheckoutFormInput>): UseCh
       if (payload.items.length === 0) {
         return
       }
-      // `lang` is left out of the fingerprint on purpose: it only picks the language of the name
-      // snapshot. A retry after switching language reuses the key, so the server replays the
-      // first order (in the first language) instead of creating a duplicate.
       const fingerprint = JSON.stringify(payload)
       if (attempt.current?.fingerprint !== fingerprint) {
         attempt.current = { fingerprint, requestId: createRequestId() }

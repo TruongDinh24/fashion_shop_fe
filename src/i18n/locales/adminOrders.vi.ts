@@ -57,7 +57,6 @@ export const adminOrdersVi = {
     createdAt: 'Đặt lúc',
     updatedAt: 'Cập nhật lúc',
     cancelledAt: 'Hủy lúc',
-    locale: 'Ngôn ngữ đơn',
   },
   notFound: {
     title: 'Không tìm thấy đơn hàng',

@@ -6,7 +6,7 @@ export const cartLineSchema = z.object({
   productId: z.string().min(1),
   sku: z.string(),
   slug: z.string().min(1),
-  /** Product name in the language active when the line was added. */
+  /** Product name snapshot taken when the line was added. */
   name: z.string(),
   colorLabel: z.string(),
   colorHex: z.string(),

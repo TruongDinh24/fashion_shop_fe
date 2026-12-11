@@ -12,7 +12,6 @@ import { OrderStatusStepper } from '@/components/orders/OrderStatusStepper'
 import { OrderTotals } from '@/components/orders/OrderTotals'
 import { ADMIN_ROUTES, ORDER_CODE_ROUTE_PARAM } from '@/constants/routes'
 import { useAdminOrder } from '@/hooks/admin/useAdminOrders'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { isValidOrderCode } from '@/hooks/useMyOrder'
 import { isOrderNotFound } from '@/lib/orderErrors'
 
@@ -32,7 +31,6 @@ function BackLink() {
 
 export default function AdminOrderDetailPage() {
   const { t } = useTranslation()
-  const language = useCurrentLanguage()
   const navigate = useNavigate()
   const code = useParams()[ORDER_CODE_ROUTE_PARAM] ?? ''
   const { data: order, error, isPending, refetch } = useAdminOrder(code)
@@ -106,7 +104,7 @@ export default function AdminOrderDetailPage() {
         </section>
         <aside className="space-y-6 rounded-lg border border-border bg-card p-4 sm:p-5">
           <OrderShippingInfo shipping={order.shipping} note={order.note} />
-          <AdminOrderInfo order={order} language={language} />
+          <AdminOrderInfo order={order} />
         </aside>
       </div>
     </article>

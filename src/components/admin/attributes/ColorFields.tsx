@@ -57,30 +57,15 @@ export function ColorFields({ form, isEdit }: ColorFieldsProps) {
       </FormField>
 
       <FormField
-        id="color-label-vi"
-        label={t('admin.attributes.fields.labelVi')}
-        error={fieldError('labels.vi')}
+        id="color-label"
+        label={t('admin.attributes.fields.label')}
+        error={fieldError('label')}
       >
         <Input
-          id="color-label-vi"
-          aria-invalid={Boolean(fieldError('labels.vi'))}
-          {...form.register('labels.vi')}
+          id="color-label"
+          aria-invalid={Boolean(fieldError('label'))}
+          {...form.register('label')}
         />
-      </FormField>
-
-      <FormField
-        id="color-label-en"
-        label={t('admin.attributes.fields.labelEn')}
-        error={fieldError('labels.en')}
-      >
-        <Input
-          id="color-label-en"
-          aria-invalid={Boolean(fieldError('labels.en'))}
-          {...form.register('labels.en')}
-        />
-        <p className="text-xs text-muted-foreground">
-          {t(isEdit ? 'admin.attributes.shared.enRemoveHint' : 'admin.attributes.shared.enOptionalHint')}
-        </p>
       </FormField>
     </>
   )

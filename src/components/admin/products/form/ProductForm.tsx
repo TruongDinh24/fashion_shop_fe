@@ -9,10 +9,10 @@ import { useProductForm } from '@/hooks/admin/useProductForm'
 import { useProductFormMessage } from '@/hooks/admin/useProductFormMessage'
 import type { AdminProductDetail } from '@/schemas/admin/product'
 import type { AdminCatalogOptions } from '@/schemas/admin/options'
+import { ContentSection } from './ContentSection'
 import { FormErrorBanner } from './FormErrorBanner'
 import { GeneralSection } from './GeneralSection'
 import { ImagesSection } from './ImagesSection'
-import { TranslationsSection } from './TranslationsSection'
 import { VariantsSection } from './VariantsSection'
 
 interface ProductFormProps {
@@ -45,7 +45,7 @@ export function ProductForm({ product, options }: ProductFormProps) {
         {submitError ? <FormErrorBanner error={submitError} /> : null}
 
         <GeneralSection options={options} />
-        <TranslationsSection />
+        <ContentSection />
         <VariantsSection options={options} />
         <ImagesSection
           control={form.control}

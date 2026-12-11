@@ -1,4 +1,4 @@
-import { PackageSearch, Plus } from 'lucide-react'
+import { FileSpreadsheet, PackageSearch, Plus } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
@@ -17,14 +17,12 @@ import { ADMIN_ROUTES } from '@/constants/routes'
 import { useAdminCatalogOptions } from '@/hooks/admin/useAdminCatalogOptions'
 import { useAdminProductFilters } from '@/hooks/admin/useAdminProductFilters'
 import { useAdminProducts } from '@/hooks/admin/useAdminProducts'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { toAdminProductApiParams } from '@/lib/adminProductQuery'
 import { cn } from '@/lib/utils'
 import type { AdminProductListItem } from '@/schemas/admin/product'
 
 export default function AdminProductListPage() {
   const { t } = useTranslation()
-  const language = useCurrentLanguage()
   const navigate = useNavigate()
   const { filters, updateFilters, clearFilters, searchResetSignal, activeCount } =
     useAdminProductFilters()
@@ -87,7 +85,6 @@ export default function AdminProductListPage() {
 
     const view = {
       items,
-      language,
       onArchive: setArchiveTarget,
       onRestore: setRestoreTarget,
     }
@@ -116,14 +113,24 @@ export default function AdminProductListPage() {
         title={t('admin.nav.products')}
         testId="admin-products-page"
         actions={
-          <Link
-            to={ADMIN_ROUTES.PRODUCT_NEW}
-            data-testid="admin-product-create"
-            className={cn(buttonVariants({ size: 'lg' }), 'h-10 gap-2 px-4')}
-          >
-            <Plus aria-hidden />
-            {t('admin.products.list.create')}
-          </Link>
+          <>
+            <Link
+              to={ADMIN_ROUTES.PRODUCT_IMPORT}
+              data-testid="admin-product-import"
+              className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-10 gap-2 px-4')}
+            >
+              <FileSpreadsheet aria-hidden />
+              {t('admin.products.import.open')}
+            </Link>
+            <Link
+              to={ADMIN_ROUTES.PRODUCT_NEW}
+              data-testid="admin-product-create"
+              className={cn(buttonVariants({ size: 'lg' }), 'h-10 gap-2 px-4')}
+            >
+              <Plus aria-hidden />
+              {t('admin.products.list.create')}
+            </Link>
+          </>
         }
       />
 

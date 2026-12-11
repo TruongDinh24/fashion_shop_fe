@@ -6,7 +6,6 @@ import { UPLOAD_REJECTION_KEYS } from '@/constants/adminProductForm'
 import { PRODUCT_MAX_IMAGES } from '@/constants/upload'
 import { useAdminCatalogOptions } from '@/hooks/admin/useAdminCatalogOptions'
 import type { UseImageUploadsResult } from '@/hooks/admin/useImageUploads'
-import { useCurrentLanguage } from '@/hooks/useCurrentLanguage'
 import { toVariantOptions } from '@/lib/adminVariantLabel'
 import type { ProductFormValues } from '@/schemas/admin/productForm'
 import { FormSection } from './FormSection'
@@ -27,10 +26,9 @@ export function ImagesSection({ control, gallery, uploads, galleryError }: Image
   const { fields, move, remove } = gallery
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null)
 
-  const language = useCurrentLanguage()
   const { data: options } = useAdminCatalogOptions()
   const variants = useWatch({ control, name: 'variants' })
-  const variantOptions = toVariantOptions(variants, options?.colors ?? [], language)
+  const variantOptions = toVariantOptions(variants, options?.colors ?? [])
 
   const totalCount = fields.length + uploads.items.length
   const isFull = totalCount >= PRODUCT_MAX_IMAGES

@@ -9,7 +9,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import type { Language } from '@/constants/i18n'
 import { adminOrderDetailPath } from '@/constants/routes'
 import { formatDateTime } from '@/lib/formatDate'
 import { formatMoney } from '@/lib/formatPrice'
@@ -17,11 +16,10 @@ import type { AdminOrderListItem } from '@/schemas/admin/order'
 
 export interface AdminOrderListViewProps {
   items: readonly AdminOrderListItem[]
-  language: Language
 }
 
 /** Desktop layout (md and up). Below md the card list is shown instead. */
-export function AdminOrderTable({ items, language }: AdminOrderListViewProps) {
+export function AdminOrderTable({ items }: AdminOrderListViewProps) {
   const { t } = useTranslation()
 
   return (
@@ -58,10 +56,10 @@ export function AdminOrderTable({ items, language }: AdminOrderListViewProps) {
             </TableCell>
             <TableCell className="text-right tabular-nums">{order.itemCount}</TableCell>
             <TableCell className="text-right font-semibold tabular-nums">
-              {formatMoney(order.total, order.currency, language)}
+              {formatMoney(order.total, order.currency)}
             </TableCell>
             <TableCell className="whitespace-nowrap text-muted-foreground">
-              {formatDateTime(order.createdAt, language)}
+              {formatDateTime(order.createdAt)}
             </TableCell>
           </TableRow>
         ))}

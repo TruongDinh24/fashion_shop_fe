@@ -57,7 +57,7 @@ export function hasValueAtPath(root: object, path: string): boolean {
 }
 
 /**
- * Server paths are dot-separated (`variants.1.sku`, `translations.vi.name`), which is the same
+ * Server paths are dot-separated (`variants.1.sku`, `name`), which is the same
  * notation react-hook-form uses, so a path maps 1:1 to a form field.
  * Returns the details that could NOT be attached (empty path, or a path that is not a field of
  * `formValues` when given) so the caller can show them in a banner.

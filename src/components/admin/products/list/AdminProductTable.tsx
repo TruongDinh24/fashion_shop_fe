@@ -15,12 +15,7 @@ import { AdminProductStatusBadge } from './AdminProductStatusBadge'
 import { AdminProductThumb } from './AdminProductThumb'
 
 /** Desktop layout (md and up). Below md the card list is shown instead. */
-export function AdminProductTable({
-  items,
-  language,
-  onArchive,
-  onRestore,
-}: AdminProductListViewProps) {
+export function AdminProductTable({ items, onArchive, onRestore }: AdminProductListViewProps) {
   const { t } = useTranslation()
 
   return (
@@ -53,13 +48,13 @@ export function AdminProductTable({
             <TableCell>{product.brand.name}</TableCell>
             <TableCell>{product.category.name}</TableCell>
             <TableCell className="text-right tabular-nums">
-              {formatPrice(product.basePrice, language)}
+              {formatPrice(product.basePrice)}
             </TableCell>
             <TableCell>
               <AdminProductStatusBadge status={product.status} />
             </TableCell>
             <TableCell className="whitespace-nowrap text-muted-foreground">
-              {formatDateTime(product.updatedAt, language)}
+              {formatDateTime(product.updatedAt)}
             </TableCell>
             <TableCell>
               <AdminProductRowActions

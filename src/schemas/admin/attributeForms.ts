@@ -11,26 +11,21 @@ import {
  * Error messages are i18n keys from ATTRIBUTE_VALIDATION_KEYS, translated by the form.
  */
 const requiredText = z.string().trim().min(1, ATTRIBUTE_VALIDATION_KEYS.REQUIRED)
-const optionalText = z.string().trim()
 
-/** Slugs are not form fields: the server derives and keeps them. English is optional. */
-const translationsSchema = z.object({
-  vi: z.object({ name: requiredText }),
-  en: z.object({ name: optionalText }),
-})
+/** Slugs are not form fields: the server derives and keeps them. */
+const nameFormSchema = z.object({ name: requiredText })
 
-export const brandFormSchema = z.object({ name: requiredText })
+export const brandFormSchema = nameFormSchema
 
-export const categoryFormSchema = z.object({
+export const categoryFormSchema = nameFormSchema.extend({
   parentId: z.string(),
   sortOrder: z
     .string()
     .trim()
     .refine((value) => value === '' || INTEGER_PATTERN.test(value), ATTRIBUTE_VALIDATION_KEYS.INTEGER),
-  translations: translationsSchema,
 })
 
-export const sportFormSchema = z.object({ translations: translationsSchema })
+export const sportFormSchema = nameFormSchema
 
 export const colorFormSchema = z.object({
   code: z.string().trim().regex(COLOR_CODE_PATTERN, ATTRIBUTE_VALIDATION_KEYS.COLOR_CODE),
@@ -38,11 +33,11 @@ export const colorFormSchema = z.object({
     .string()
     .trim()
     .refine((value) => value === '' || HEX_COLOR_PATTERN.test(value), ATTRIBUTE_VALIDATION_KEYS.HEX),
-  labels: z.object({ vi: requiredText, en: optionalText }),
+  label: requiredText,
 })
 
 export type BrandFormValues = z.infer<typeof brandFormSchema>
 export type CategoryFormValues = z.infer<typeof categoryFormSchema>
 export type SportFormValues = z.infer<typeof sportFormSchema>
 export type ColorFormValues = z.infer<typeof colorFormSchema>
-export type TranslationFormValues = z.infer<typeof translationsSchema>
+export type NameFormValues = z.infer<typeof nameFormSchema>
